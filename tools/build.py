@@ -19,7 +19,9 @@ EMAIL = "fab@fab-rides.co.uk"
 NAV = [("index.html", "Home"), ("ride.html", "Ride"), ("climb.html", "Climb"), ("ski.html", "Ski"),
        ("where-we-gather.html", "Where We Gather"), ("2027.html", "2027"), ("join.html", "Join Us")]
 # Pages written in another language: slug -> (lang attribute, nav item to highlight).
-LANG = {"2027-it.html": ("it", "2027.html")}
+LANG = {"2027-it.html": ("it", "2027.html"),
+        "trip-karpathos-2027.html": ("en-GB", "2027.html"), "trip-karpathos-2027-it.html": ("it", "2027.html"),
+        "trip-bergen-2027.html": ("en-GB", "2027.html"), "trip-bergen-2027-it.html": ("it", "2027.html")}
 
 
 import hashlib
@@ -82,6 +84,11 @@ def page(slug, title, desc, body):
 
 def head(title, sub):
     return f"""<div class="page-head"><div class="wrap"><h1>{title}</h1><p>{sub}</p></div></div>"""
+
+
+def trip_head(back_href, back_label, title, sub):
+    return (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="{back_href}">{back_label}</a></p>'
+            f'<h1>{title}</h1><p>{sub}</p></div></div>')
 
 
 def place_url(name):
@@ -285,8 +292,8 @@ gather = head("Where We Gather", "Fab Rides doesn&rsquo;t have a headquarters. I
     ("Lake Como", "Climbing + Hiking", "Limestone climbing and multi-pitch around Lecco, the Sentiero del Viandante along the shore, and walks that end at good restaurants above Dervio, Bellano and Varenna."),
 ])) + section("""<h2>New Horizons</h2>
 <p class="prose">We&rsquo;re always looking for the next place worth sharing.</p>""" + places([
-    ("Bergen, Norway", "Exploring now", "We&rsquo;re exploring the mountains and fjords around Bergen, starting with a solo scouting trip in April 2027. <a href=\"2027.html#bergen\">Know Bergen? Share a tip &rarr;</a>"),
-    ("North Karpathos and Saria, Greece", "Next year", "Our first two trips are planned for next year: hiking, scrambling and living fully at the wild northern end of Karpathos and on Saria, the small island just across the channel. <a href=\"2027.html\">See the 2027 plans &rarr;</a>"),
+    ("Bergen, Norway", "Exploring now", "We&rsquo;re exploring the mountains and fjords around Bergen, starting with a solo scouting trip in April 2027. <a href=\"trip-bergen-2027.html\">Know Bergen? Share a tip &rarr;</a>"),
+    ("North Karpathos and Saria, Greece", "Next year", "Our first two trips are planned for next year: hiking, scrambling and living fully at the wild northern end of Karpathos and on Saria, the small island just across the channel. <a href=\"trip-karpathos-2027.html\">See the 2027 plans &rarr;</a>"),
 ])) + section("""
 <div class="prose">
 <h2>Beyond Europe</h2>
@@ -351,11 +358,10 @@ join = head("Join the Community", "No membership form. No subscription. No perfo
 # ---------------- 2027 (English and Italian) ----------------
 K27_SUBJECT = "Karpathos%202027"
 
-plans27 = head("2027", "Where we&rsquo;re heading next year: two group trips to North Karpathos, and a first solo look at Bergen.") + section("""
+karpathos27 = trip_head("2027.html", "2027", "North Karpathos", "Two trips of almost a week at the wild end of an island. By expression of interest and invitation only.") + section("""
 <div class="prose">
-<p class="note"><a href="2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
-<p>Two plans so far: <a href="#karpathos">North Karpathos</a>, two group trips by expression of interest and invitation only, and <a href="#bergen">Bergen</a>, a solo scouting trip where tips and local contacts are very welcome.</p>
-<h2 id="karpathos" data-gap>North Karpathos: 2027 starts with an island</h2>
+<p class="note"><a href="trip-karpathos-2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
+<h2>2027 starts with an island</h2>
 <p>We&rsquo;re planning two trips of almost a week each to the north of Karpathos, in the Dodecanese: one at the <strong>end of May</strong>, one <strong>somewhere between July and August</strong>.</p>
 <p>There are no dates on this page yet, on purpose. Dates come after people. Right now it&rsquo;s a thought, and we&rsquo;re checking who wants to come and who is free.</p>
 <p>Here&rsquo;s how it works. You tell us you&rsquo;re interested. We talk. Then each group comes together by invitation, so that everyone shares a similar ability, similar experience, the same values, and the same reason for going: to do something together. <em>Pochi ma buoni.</em></p>
@@ -412,11 +418,10 @@ plans27 = head("2027", "Where we&rsquo;re heading next year: two group trips to 
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={K27_SUBJECT}">Express Interest &rarr;</a></div>
 </div>""")
 
-plans27_it = head("2027", "Dove andiamo l&rsquo;anno prossimo: due viaggi di gruppo nel nord di Karpathos, e un primo sguardo in solitaria su Bergen.") + section("""
+karpathos27_it = trip_head("2027-it.html", "2027", "Karpathos del nord", "Due viaggi di quasi una settimana all&rsquo;estremit&agrave; selvaggia di un&rsquo;isola. Su manifestazione di interesse e solo su invito.") + section("""
 <div class="prose">
-<p class="note"><a href="2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
-<p>Per ora due progetti: <a href="#karpathos">Karpathos del nord</a>, due viaggi di gruppo su manifestazione di interesse e solo su invito, e <a href="#bergen">Bergen</a>, un viaggio esplorativo in solitaria in cui consigli e contatti locali sono benvenuti.</p>
-<h2 id="karpathos" data-gap>Karpathos del nord: il 2027 comincia da un&rsquo;isola</h2>
+<p class="note"><a href="trip-karpathos-2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
+<h2>Il 2027 comincia da un&rsquo;isola</h2>
 <p>Stiamo pensando a due viaggi di quasi una settimana ciascuno nel nord di Karpathos, nel Dodecaneso: uno a <strong>fine maggio</strong>, uno <strong>tra luglio e agosto</strong>.</p>
 <p>Qui non trovi ancora le date, ed &egrave; voluto. Prima vengono le persone, poi le date. Per ora &egrave; un&rsquo;idea, e stiamo verificando chi ha voglia di venire e chi &egrave; libero.</p>
 <p>Funziona cos&igrave;. Ci dici che ti interessa. Ne parliamo. Poi ogni gruppo si forma su invito, perch&eacute; tutti abbiano un livello simile, un&rsquo;esperienza simile, gli stessi valori e lo stesso motivo per partire: fare qualcosa insieme. <em>Pochi ma buoni.</em></p>
@@ -475,9 +480,10 @@ plans27_it = head("2027", "Dove andiamo l&rsquo;anno prossimo: due viaggi di gru
 
 
 BERGEN_SUBJECT = "Bergen%202027"
-plans27 += section("""
+bergen27 = trip_head("2027.html", "2027", "Bergen", "A first solo look at the mountains and fjords around Bergen, around One Ocean Week.") + section("""
 <div class="prose">
-<h2 id="bergen">Bergen: a first solo look</h2>
+<p class="note"><a href="trip-bergen-2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
+<h2>A first solo look</h2>
 <p>In April I&rsquo;ll be in Bergen for <strong>One Ocean Week</strong> (17 to 23 April 2027), the city&rsquo;s week of conferences and events on a sustainable ocean. I&rsquo;ll stay for the conference, steal a few hours during the week, and add a few days before, after, or both to explore the mountains and fjords around the city.</p>
 <p>This one is a solo scouting trip, like my first visit to Karpathos in 2026. The aim is to go back in 2028 with Fab Riders, a couple of times, the way we&rsquo;re doing with Karpathos next year.</p>
 <h3>What I&rsquo;d like to find</h3>
@@ -494,9 +500,10 @@ plans27 += section("""
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={BERGEN_SUBJECT}">Share a Tip &rarr;</a></div>
 </div>""")
 
-plans27_it += section("""
+bergen27_it = trip_head("2027-it.html", "2027", "Bergen", "Un primo sguardo in solitaria sulle montagne e i fiordi intorno a Bergen, durante la One Ocean Week.") + section("""
 <div class="prose">
-<h2 id="bergen">Bergen: un primo sguardo in solitaria</h2>
+<p class="note"><a href="trip-bergen-2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
+<h2>Un primo sguardo in solitaria</h2>
 <p>Ad aprile sar&ograve; a Bergen per la <strong>One Ocean Week</strong> (dal 17 al 23 aprile 2027), la settimana di conferenze ed eventi della citt&agrave; dedicata a un oceano sostenibile. Seguir&ograve; la conferenza, mi ritaglier&ograve; qualche ora durante la settimana e aggiunger&ograve; qualche giorno prima, dopo o entrambi, per esplorare le montagne e i fiordi intorno alla citt&agrave;.</p>
 <p>Questo &egrave; un viaggio esplorativo in solitaria, come la mia prima volta a Karpathos nel 2026. L&rsquo;obiettivo &egrave; tornarci nel 2028 con i Fab Riders, un paio di volte, come faremo con Karpathos l&rsquo;anno prossimo.</p>
 <h3>Cosa vorrei trovare</h3>
@@ -513,6 +520,36 @@ plans27_it += section("""
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={BERGEN_SUBJECT}">Mandami un consiglio &rarr;</a></div>
 </div>""")
 
+
+# 2027 overview: one card per trip, each linking to its own page. Add a trip = add a card and its page.
+def trip_cards(items):
+    cards = "".join(f'<div class="card place"><span class="tag">{tag}</span><h3><a href="{href}">{name}</a></h3>'
+                    f'<p>{text}</p><a class="more" href="{href}">{more} &rarr;</a></div>' for name, tag, text, href, more in items)
+    return f'<div class="grid">{cards}</div>'
+
+
+plans27 = head("2027", "Where we&rsquo;re heading next year. Each trip has its own page. Dates come after people.") + section("""
+<div class="prose">
+<p class="note"><a href="2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
+<h2>The Trips</h2>
+<p>Some trips are group trips, built by expression of interest and invitation only, so that everyone shares a similar ability, the same values and the same reason for going. Some are solo scouting trips, where I go first to see if a place is worth sharing. Tips and local contacts are always welcome.</p>
+</div>""" + trip_cards([
+    ("North Karpathos, Greece", "Group &middot; End of May and July to August", "Two trips of almost a week from Diafani: the old paths of the north, ancient Vroukounda, Tristomo, and Saria by boat, with nights out if the crew wants them. By invitation.", "trip-karpathos-2027.html", "Karpathos 2027"),
+    ("Bergen, Norway", "Solo scouting &middot; April", "A first look around One Ocean Week: crags, mountain trails and fjords around the city, ahead of group trips in 2028. Know Bergen? Share a tip.", "trip-bergen-2027.html", "Bergen 2027"),
+])) + section("""
+<div class="callout"><h3>More to come</h3><p>Other trips will join this page as they take shape. Get in touch to hear about them first.</p><a class="btn" href="join.html#contact">Get in Touch &rarr;</a></div>""")
+
+plans27_it = head("2027", "Dove andiamo l&rsquo;anno prossimo. Ogni viaggio ha la sua pagina. Prima vengono le persone, poi le date.") + section("""
+<div class="prose">
+<p class="note"><a href="2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
+<h2>I viaggi</h2>
+<p>Alcuni sono viaggi di gruppo, che nascono da manifestazioni di interesse e solo su invito, perch&eacute; tutti abbiano un livello simile, gli stessi valori e lo stesso motivo per partire. Altri sono viaggi esplorativi in solitaria, in cui vado prima io a vedere se un posto vale la pena di essere condiviso. Consigli e contatti locali sono sempre benvenuti.</p>
+</div>""" + trip_cards([
+    ("Karpathos del nord, Grecia", "Gruppo &middot; Fine maggio e luglio-agosto", "Due viaggi di quasi una settimana da Diafani: le vecchie mulattiere del nord, l&rsquo;antica Vroukounda, Tristomo e Saria in barca, con notti fuori se il gruppo lo vuole. Su invito.", "trip-karpathos-2027-it.html", "Karpathos 2027"),
+    ("Bergen, Norvegia", "Esplorativo in solitaria &middot; Aprile", "Un primo sguardo durante la One Ocean Week: falesie, sentieri di montagna e fiordi intorno alla citt&agrave;, in vista dei viaggi di gruppo del 2028. Conosci Bergen? Mandami un consiglio.", "trip-bergen-2027-it.html", "Bergen 2027"),
+])) + section("""
+<div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questa pagina man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join.html#contact">Scrivici &rarr;</a></div>""")
+
 notfound = head("Off the trail", "This page doesn&rsquo;t exist, or it moved when the site was rebuilt.") + section(
     '<div class="btn-row"><a class="btn" href="index.html">Back to Home</a><a class="btn ghost" href="join.html">Join Us</a></div>')
 
@@ -522,8 +559,12 @@ PAGES = {
     "climb.html": ("Climb | Fab Rides", "Indoor walls and outdoor crags. Building strength, technique, and trust, one move at a time.", climb),
     "ski.html": ("Ski | Fab Rides", "Winter adventures in the Alps. From resort days to backcountry ski touring.", ski),
     "where-we-gather.html": ("Where We Gather | Fab Rides", "Car parks, crags, trail heads, mountain huts: the geography of Fab Rides, from Winchester to Valtellina.", gather),
-    "2027.html": ("2027 | Fab Rides", "Fab Rides in 2027: two group trips to North Karpathos by invitation, and a first solo look at Bergen around One Ocean Week.", plans27),
-    "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: due viaggi di gruppo nel nord di Karpathos su invito, e un primo sguardo su Bergen durante la One Ocean Week.", plans27_it),
+    "2027.html": ("2027 | Fab Rides", "Fab Rides in 2027: the trips we are planning, each with its own page.", plans27),
+    "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
+    "trip-karpathos-2027.html": ("North Karpathos 2027 | Fab Rides", "Two trips to the wild north of Karpathos in 2027, end of May and July to August. By expression of interest and invitation only.", karpathos27),
+    "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
+    "trip-bergen-2027.html": ("Bergen 2027 | Fab Rides", "A solo scouting trip around Bergen during One Ocean Week, April 2027. Climbers, trail runners and cyclists: tips welcome.", bergen27),
+    "trip-bergen-2027-it.html": ("Bergen 2027 | Fab Rides", "Un viaggio esplorativo in solitaria intorno a Bergen durante la One Ocean Week, aprile 2027. Arrampicatori, trail runner e ciclisti: consigli benvenuti.", bergen27_it),
     "join.html": ("Join Us | Fab Rides", "No membership form. No subscription. Just show up and see if this feels like your kind of people.", join),
     "404.html": ("Page not found | Fab Rides", "Page not found.", notfound),
 }
