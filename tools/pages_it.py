@@ -160,8 +160,8 @@ def build(h):
         ("Lago di Como", "Arrampicata + Escursionismo", "Arrampicata su calcare e vie lunghe intorno a Lecco, il Sentiero del Viandante lungo la sponda, e camminate che finiscono in buoni ristoranti sopra Dervio, Bellano e Varenna."),
     ])) + section("""<h2>Nuovi orizzonti</h2>
 <p class="prose">Siamo sempre in cerca del prossimo posto che valga la pena condividere.</p>""" + places([
-        ("Bergen, Norvegia", "In esplorazione", "Stiamo esplorando le montagne e i fiordi intorno a Bergen. Restate sintonizzati."),
-        ("Karpathos del nord e Saria, Grecia", "L&rsquo;anno prossimo", "I nostri primi due viaggi sono previsti per l&rsquo;anno prossimo: escursionismo, scrambling e vita piena all&rsquo;estremit&agrave; nord, selvaggia, di Karpathos e a Saria, l&rsquo;isoletta appena oltre lo stretto."),
+        ("Bergen, Norvegia", "In esplorazione", "Stiamo esplorando le montagne e i fiordi intorno a Bergen, a partire da un viaggio esplorativo in solitaria ad aprile 2027. <a href=\"trip-bergen-2027-it.html\">Conosci Bergen? Mandami un consiglio &rarr;</a>"),
+        ("Karpathos del nord e Saria, Grecia", "L&rsquo;anno prossimo", "I nostri primi due viaggi sono previsti per l&rsquo;anno prossimo: escursionismo, scrambling e vita piena all&rsquo;estremit&agrave; nord, selvaggia, di Karpathos e a Saria, l&rsquo;isoletta appena oltre lo stretto. <a href=\"trip-karpathos-2027-it.html\">Guarda i progetti 2027 &rarr;</a>"),
     ])) + section("""
 <div class="prose">
 <h2>Oltre l&rsquo;Europa</h2>

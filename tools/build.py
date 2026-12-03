@@ -20,18 +20,20 @@ OG_IMAGE = "https://fab-rides.co.uk/assets/img/og-pale.jpg"
 FFFN = "https://fabrizio.deliberali.com/fffn"
 EMAIL = "fab@fab-rides.co.uk"
 
-NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "join.html"]
+NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "2027.html", "join.html"]
+# Pages that sit under a menu item (the item stays highlighted on them).
+NAV_PARENT = {"trip-karpathos-2027.html": "2027.html", "trip-bergen-2027.html": "2027.html"}
 
 # English is the main version. Every page has an Italian twin with the same name plus "-it"
 # (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
 T = {
     "en": {"html_lang": "en-GB", "skip": "Skip to content", "menu": "Menu", "menu_label": "Show menu",
-           "nav": ["Home", "Ride", "Climb", "Ski", "Where We Gather", "Join Us"], "field_notes": "Field Notes",
+           "nav": ["Home", "Ride", "Climb", "Ski", "Where We Gather", "2027", "Join Us"], "field_notes": "Field Notes",
            "switch_code": "IT", "switch_lang": "it", "switch_label": "Leggi questa pagina in italiano",
            "footer": "&copy; 2026 Fab Rides &middot; Winchester &amp; the Alps &middot; Run by Fab Campaigns Ltd, registered in England and Wales, company no. 10302961",
            "touch": "Get in touch", "fffn": "Fab&rsquo;s Friday Field Notes"},
     "it": {"html_lang": "it", "skip": "Vai al contenuto", "menu": "Menu", "menu_label": "Mostra il menu",
-           "nav": ["Home", "Bici", "Arrampicata", "Sci", "Dove ci ritroviamo", "Unisciti a noi"], "field_notes": "Field Notes",
+           "nav": ["Home", "Bici", "Arrampicata", "Sci", "Dove ci ritroviamo", "2027", "Unisciti a noi"], "field_notes": "Field Notes",
            "switch_code": "EN", "switch_lang": "en", "switch_label": "Read this page in English",
            "footer": "&copy; 2026 Fab Rides &middot; Winchester e le Alpi &middot; Gestito da Fab Campaigns Ltd, registrata in Inghilterra e Galles, numero 10302961",
            "touch": "Scrivici", "fffn": "Fab&rsquo;s Friday Field Notes"},
@@ -58,8 +60,10 @@ def page(slug, title, desc, body, lang="en"):
     t = T[lang]
     cur = ' aria-current="page"'
     sfx = (lambda x: it_slug(x)) if lang == "it" else (lambda x: x)
+    base = other_slug(slug, lang) if lang == "it" else slug
+    here = NAV_PARENT.get(base, base)
     links = "\n".join(
-        f'        <li><a href="{sfx(h)}"{cur if sfx(h) == slug else ""}>{label}</a></li>' for h, label in zip(NAV, t["nav"]))
+        f'        <li><a href="{sfx(h)}"{cur if h == here else ""}>{label}</a></li>' for h, label in zip(NAV, t["nav"]))
     switch = (f'        <li><a class="lang" href="{other_slug(slug, lang)}" hreflang="{t["switch_lang"]}" '
               f'lang="{t["switch_lang"]}" aria-label="{t["switch_label"]}">{t["switch_code"]}</a></li>')
     home, join = sfx("index.html"), sfx("join.html")
@@ -113,6 +117,11 @@ def page(slug, title, desc, body, lang="en"):
 
 def head(title, sub):
     return f"""<div class="page-head"><div class="wrap"><h1>{title}</h1><p>{sub}</p></div></div>"""
+
+
+def trip_head(back_href, back_label, title, sub):
+    return (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="{back_href}">{back_label}</a></p>'
+            f'<h1>{title}</h1><p>{sub}</p></div></div>')
 
 
 def place_url(name, lang="en"):
@@ -331,8 +340,8 @@ gather = head("Where We Gather", "Fab Rides doesn&rsquo;t have a headquarters. I
     ("Lake Como", "Climbing + Hiking", "Limestone climbing and multi-pitch around Lecco, the Sentiero del Viandante along the shore, and walks that end at good restaurants above Dervio, Bellano and Varenna."),
 ])) + section("""<h2>New Horizons</h2>
 <p class="prose">We&rsquo;re always looking for the next place worth sharing.</p>""" + places([
-    ("Bergen, Norway", "Exploring now", "We&rsquo;re exploring the mountains and fjords around Bergen. Watch this space."),
-    ("North Karpathos and Saria, Greece", "Next year", "Our first two trips are planned for next year: hiking, scrambling and living fully at the wild northern end of Karpathos and on Saria, the small island just across the channel."),
+    ("Bergen, Norway", "Exploring now", "We&rsquo;re exploring the mountains and fjords around Bergen, starting with a solo scouting trip in April 2027. <a href=\"trip-bergen-2027.html\">Know Bergen? Share a tip &rarr;</a>"),
+    ("North Karpathos and Saria, Greece", "Next year", "Our first two trips are planned for next year: hiking, scrambling and living fully at the wild northern end of Karpathos and on Saria, the small island just across the channel. <a href=\"trip-karpathos-2027.html\">See the 2027 plans &rarr;</a>"),
 ])) + section("""
 <div class="prose">
 <h2>Beyond Europe</h2>
@@ -394,6 +403,195 @@ join = head("Join the Community", "No membership form. No subscription. No perfo
 <blockquote>The outdoors starts at home. Sometimes the most important adventure is the Sunday morning ride with your kids on a muddy Hampshire bridleway.<footer>Fabrizio, Fab Rides</footer></blockquote>
 </div>""")
 
+# ---------------- 2027 (English and Italian) ----------------
+K27_SUBJECT = "Karpathos%202027"
+
+karpathos27 = trip_head("2027.html", "2027", "North Karpathos", "Two trips of almost a week at the wild end of an island. By expression of interest and invitation only.") + section("""
+<div class="prose">
+<h2>2027 starts with an island</h2>
+<p>We&rsquo;re planning two trips of almost a week each to the north of Karpathos, in the Dodecanese: one at the <strong>end of May</strong>, one <strong>somewhere between July and August</strong>.</p>
+<p>There are no dates on this page yet, on purpose. Dates come after people. Right now it&rsquo;s a thought, and we&rsquo;re checking who wants to come and who is free.</p>
+<p>Here&rsquo;s how it works. You tell us you&rsquo;re interested. We talk. Then each group comes together by invitation, so that everyone shares a similar ability, similar experience, the same values, and the same reason for going: to do something together. <em>Pochi ma buoni.</em></p>
+</div>""") + section("""
+<div class="prose">
+<h2>Why North Karpathos</h2>
+<p>The north of Karpathos is a different island. Steep mountains drop straight into the sea. Old cobbled mule paths link villages where tradition is still everyday life. There are very few roads, and some places you can only reach on foot or by boat. I walked these trails in 2026 and came home wanting to share them. It&rsquo;s a hiking paradise.</p>
+<h2 data-gap>Our base: Diafani</h2>
+<p>We stay in Diafani, the small harbour village on the north-east coast, at Hotel Nikos, a family-run hotel a couple of minutes&rsquo; walk from the port. I stayed there while scouting these routes. The plan is six nights.</p>
+<ul class="list">
+<li><strong>Your own room,</strong> single or double, en suite.</li>
+<li><strong>Breakfast included.</strong></li>
+<li><strong>Dinner is yours:</strong> a taverna on the harbour in Diafani, or up the hill in Olympos.</li>
+<li><strong>Your days are yours too.</strong> Join the big days, go your own way, or do something more. I&rsquo;ll provide the support, the directions and the maps.</li>
+</ul>
+</div>""") + section("<h2>What We&rsquo;ll Do</h2><p class=\"prose\">Hiking and trail running on the paths of the north, at your own pace. These are the days we have in mind.</p>" + places([
+    ("Olympos", "Hiking", "The mountain village on the ridge above Diafani, one of the most traditional in Greece. The old path links the two, and for those with legs left, it carries on to the summit of Profitis Ilias."),
+    ("Ancient Vroukounda", "History + Hiking", "From the plateau of Avlona, a cobbled path drops to the ruins of the ancient city on the north-west tip: tombs cut into the rock, a cave chapel, the sea all around. No car gets there."),
+    ("Tristomo", "Hiking", "A sheltered, almost deserted harbour at the northern tip, reached on the old path from Avlona through the hills."),
+    ("The long walk of the north", "Big day", "A long day on foot around the northern end of Karpathos, joining up its paths. For those who want a proper day out."),
+    ("Saria", "Boat + Hiking", "The uninhabited island across the narrow strait, a protected Natura 2000 site. The boat drops us off for a long hike across Saria, comes back to collect us, and lunch is organised before we cross home."),
+    ("Nights out on Saria", "If the crew wants it", "At least one night of wild camping. If there are climbers with us, two nights, to explore the walls of the island and, with the right local permissions, start opening new routes. Without climbers, one night or none."),
+]) + '<p class="note" data-gap>Camping kit: travel fast and light. A light tarp or a light tent and a sleeping mat is the best advice I can give.</p>') + section("""
+<div class="prose">
+<h2>Getting There</h2>
+<ul class="list">
+<li><strong>From London:</strong> we travel together on the same flights. Direct when the summer schedule allows it, otherwise via Athens with a short connection to Karpathos, which is probably the easier way.</li>
+<li><strong>From elsewhere in Europe:</strong> we&rsquo;ll share the flight details with you. Athens is the natural meeting point: join us there and fly on to Karpathos together.</li>
+<li><strong>The last stretch:</strong> the airport is at the southern end of the island and Diafani at the northern end, over an hour by road. We organise the transfer, by road or by boat, for everyone who lands with us.</li>
+<li><strong>Arriving another way?</strong> Tell us. We&rsquo;ll book your room anyway and plan the days together.</li>
+</ul>
+<h2 data-gap>Good to Know</h2>
+<ul class="list">
+<li><strong>Water:</strong> there&rsquo;s little or none on the trails. You carry what you need between villages.</li>
+<li><strong>Wind:</strong> the meltemi can stop the boats for a day, so the plan stays flexible.</li>
+<li><strong>Heat:</strong> July and August are hot. Those days start early.</li>
+<li><strong>Taking part:</strong> as always, at your own risk, with insurance that covers hiking, scrambling and climbing, mountain rescue included. Read <a href="join.html">Taking Part</a> before you write.</li>
+<li><strong>Costs:</strong> shared fairly and openly. You&rsquo;ll know what it costs, and what that covers, before you commit.</li>
+</ul>
+</div>""") + section("""
+<div class="prose">
+<h2>How the Group Comes Together</h2>
+<p>I&rsquo;ll validate every group before we go, and that responsibility is mine. I&rsquo;ll check that we can get on together, physically and as people: similar fitness and experience on the hill, and the same values. Both matter. A week on a wild island is a lot more fun when the whole crew wants the same thing from it.</p>
+</div>""") + section(f"""
+<div class="callout" id="interest">
+<h2>Express Your Interest</h2>
+<p>Email <a href="mailto:{EMAIL}?subject={K27_SUBJECT}"><code>{EMAIL}</code></a> with &ldquo;Karpathos 2027&rdquo; in the subject, and tell us:</p>
+<ul class="list">
+<li>which window suits you: end of May, or July to August</li>
+<li>what you&rsquo;d like to do: hike, trail run, wild camp, climb</li>
+<li>your experience, and where you&rsquo;d fly from</li>
+</ul>
+<p>Expressing interest is the start of a conversation. Invitations follow once the groups take shape.</p>
+<div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={K27_SUBJECT}">Express Interest &rarr;</a></div>
+</div>""")
+
+karpathos27_it = trip_head("2027-it.html", "2027", "Karpathos del nord", "Due viaggi di quasi una settimana all&rsquo;estremit&agrave; selvaggia di un&rsquo;isola. Su manifestazione di interesse e solo su invito.") + section("""
+<div class="prose">
+<h2>Il 2027 comincia da un&rsquo;isola</h2>
+<p>Stiamo pensando a due viaggi di quasi una settimana ciascuno nel nord di Karpathos, nel Dodecaneso: uno a <strong>fine maggio</strong>, uno <strong>tra luglio e agosto</strong>.</p>
+<p>Qui non trovi ancora le date, ed &egrave; voluto. Prima vengono le persone, poi le date. Per ora &egrave; un&rsquo;idea, e stiamo verificando chi ha voglia di venire e chi &egrave; libero.</p>
+<p>Funziona cos&igrave;. Ci dici che ti interessa. Ne parliamo. Poi ogni gruppo si forma su invito, perch&eacute; tutti abbiano un livello simile, un&rsquo;esperienza simile, gli stessi valori e lo stesso motivo per partire: fare qualcosa insieme. <em>Pochi ma buoni.</em></p>
+</div>""") + section("""
+<div class="prose">
+<h2>Perch&eacute; il nord di Karpathos</h2>
+<p>Il nord di Karpathos &egrave; un&rsquo;altra isola. Montagne ripide che cadono dritte nel mare. Vecchie mulattiere lastricate che uniscono paesi dove la tradizione &egrave; ancora vita di tutti i giorni. Pochissime strade, e posti che si raggiungono solo a piedi o in barca. Ho camminato su questi sentieri nel 2026 e sono tornato con la voglia di condividerli. &Egrave; un paradiso per chi cammina.</p>
+<h2 data-gap>La base: Diafani</h2>
+<p>Stiamo a Diafani, il piccolo porto sulla costa nord-est, all&rsquo;Hotel Nikos, un albergo a conduzione familiare a due minuti a piedi dal porto. Ci ho dormito mentre esploravo questi percorsi. L&rsquo;idea &egrave; di sei notti.</p>
+<ul class="list">
+<li><strong>Una camera tua,</strong> singola o doppia, con bagno.</li>
+<li><strong>Colazione inclusa.</strong></li>
+<li><strong>La cena &egrave; libera:</strong> una taverna sul porto di Diafani, oppure su a Olympos.</li>
+<li><strong>Anche le giornate sono libere.</strong> Ti unisci alle uscite lunghe, vai per conto tuo, o fai qualcosa di pi&ugrave;. Io metto il supporto, le indicazioni e le mappe.</li>
+</ul>
+</div>""") + section("<h2>Cosa faremo</h2><p class=\"prose\">Escursionismo e trail running sui sentieri del nord, ognuno al suo ritmo. Queste sono le giornate che abbiamo in mente.</p>" + places([
+    ("Olympos", "Escursionismo", "Il paese di montagna sul crinale sopra Diafani, tra i pi&ugrave; tradizionali della Grecia. Il vecchio sentiero unisce i due paesi e, per chi ha ancora gambe, prosegue fino alla cima del Profitis Ilias."),
+    ("L&rsquo;antica Vroukounda", "Storia + Escursionismo", "Dall&rsquo;altopiano di Avlona una mulattiera lastricata scende alle rovine dell&rsquo;antica citt&agrave; sulla punta nord-ovest: tombe scavate nella roccia, una cappella in grotta, il mare tutto intorno. In auto non ci si arriva."),
+    ("Tristomo", "Escursionismo", "Un approdo riparato e quasi disabitato sulla punta nord, che si raggiunge dal vecchio sentiero da Avlona attraverso le colline."),
+    ("Il lungo giro del nord", "Giornata lunga", "Una lunga giornata a piedi intorno all&rsquo;estremit&agrave; nord di Karpathos, cucendo insieme i suoi sentieri. Per chi vuole una vera giornata fuori."),
+    ("Saria", "Barca + Escursionismo", "L&rsquo;isola disabitata oltre lo stretto, area protetta Natura 2000. La barca ci lascia per una lunga traversata a piedi di Saria, torna a prenderci, e prima del rientro ci aspetta un pranzo organizzato."),
+    ("Notti su Saria", "Se il gruppo lo vuole", "Almeno una notte in campeggio libero. Se con noi ci sono arrampicatori, due notti, per esplorare le pareti dell&rsquo;isola e, con i permessi locali giusti, cominciare ad aprire nuove vie. Senza arrampicatori, una notte o nessuna."),
+]) + '<p class="note" data-gap>Attrezzatura per il bivacco: leggeri e veloci. Un telo tarp leggero o una tenda leggera e un materassino: &egrave; il consiglio migliore che posso darti.</p>') + section("""
+<div class="prose">
+<h2>Come arrivare</h2>
+<ul class="list">
+<li><strong>Da Londra:</strong> viaggiamo insieme sugli stessi voli. Diretti quando l&rsquo;orario estivo lo permette, altrimenti via Atene con una breve coincidenza per Karpathos, che probabilmente &egrave; la soluzione pi&ugrave; semplice.</li>
+<li><strong>Dal resto d&rsquo;Europa:</strong> ti mandiamo i dettagli dei voli. Atene &egrave; il punto d&rsquo;incontro naturale: ci raggiungi l&igrave; e voliamo insieme a Karpathos.</li>
+<li><strong>L&rsquo;ultimo tratto:</strong> l&rsquo;aeroporto &egrave; all&rsquo;estremit&agrave; sud dell&rsquo;isola e Diafani a quella nord, a pi&ugrave; di un&rsquo;ora di strada. Organizziamo noi il trasferimento, via terra o in barca, per chi atterra con noi.</li>
+<li><strong>Arrivi in un altro modo?</strong> Dimmelo. Ti prenoto comunque la camera e organizziamo le giornate insieme.</li>
+</ul>
+<h2 data-gap>Buono a sapersi</h2>
+<ul class="list">
+<li><strong>Acqua:</strong> sui sentieri ce n&rsquo;&egrave; poca o niente. Porti con te quello che ti serve tra un paese e l&rsquo;altro.</li>
+<li><strong>Vento:</strong> il meltemi pu&ograve; fermare le barche per un giorno, quindi il programma resta flessibile.</li>
+<li><strong>Caldo:</strong> luglio e agosto sono caldi. Quei giorni si parte presto.</li>
+<li><strong>Partecipazione:</strong> come sempre, a tuo rischio, con un&rsquo;assicurazione che copra escursionismo, scrambling e arrampicata, soccorso in montagna compreso. Leggi la sezione <a href="join-it.html">Partecipare</a> prima di scriverci.</li>
+<li><strong>Costi:</strong> divisi in modo equo e trasparente. Saprai quanto costa, e cosa copre, prima di impegnarti.</li>
+</ul>
+</div>""") + section("""
+<div class="prose">
+<h2>Come si forma il gruppo</h2>
+<p>Ogni gruppo lo valido io prima di partire, e la responsabilit&agrave; &egrave; mia. Verifico che possiamo stare bene insieme, dal punto di vista fisico e umano: forma ed esperienza in montagna simili, e gli stessi valori. Contano entrambe le cose. Una settimana su un&rsquo;isola selvaggia &egrave; molto pi&ugrave; bella quando tutto il gruppo ne vuole la stessa cosa.</p>
+</div>""") + section(f"""
+<div class="callout" id="interest">
+<h2>Manifesta il tuo interesse</h2>
+<p>Scrivi a <a href="mailto:{EMAIL}?subject={K27_SUBJECT}"><code>{EMAIL}</code></a> con &ldquo;Karpathos 2027&rdquo; nell&rsquo;oggetto, e raccontaci:</p>
+<ul class="list">
+<li>quale periodo preferisci: fine maggio, oppure luglio-agosto</li>
+<li>cosa ti piacerebbe fare: escursionismo, trail running, campeggio libero, arrampicata</li>
+<li>la tua esperienza, e da dove partiresti</li>
+</ul>
+<p>Manifestare interesse &egrave; l&rsquo;inizio di una conversazione. Gli inviti arrivano quando i gruppi prendono forma.</p>
+<div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={K27_SUBJECT}">Manifesta interesse &rarr;</a></div>
+</div>""")
+
+
+BERGEN_SUBJECT = "Bergen%202027"
+bergen27 = trip_head("2027.html", "2027", "Bergen", "A first solo look at the mountains and fjords around Bergen, around One Ocean Week.") + section("""
+<div class="prose">
+<h2>A first solo look</h2>
+<p>In April I&rsquo;ll be in Bergen for <strong>One Ocean Week</strong> (17 to 23 April 2027), the city&rsquo;s week of conferences and events on a sustainable ocean. I&rsquo;ll stay for the conference, steal a few hours during the week, and add a few days before, after, or both to explore the mountains and fjords around the city.</p>
+<p>This one is a solo scouting trip, like my first visit to Karpathos in 2026. The aim is to go back in 2028 with Fab Riders, a couple of times, the way we&rsquo;re doing with Karpathos next year.</p>
+<h3>What I&rsquo;d like to find</h3>
+<ul class="list">
+<li><strong>Climbers</strong> to share a crag day with. The granite and gneiss around Bergen, from the coast at &Oslash;ygarden to the older multi-pitch at Telnes and Hagenes, is high on my list.</li>
+<li><strong>Trail runners</strong> to run the mountains above the city with: Vidden, the plateau between Ulriken and Fl&oslash;yen, and whatever the locals run when nobody&rsquo;s watching.</li>
+<li><strong>Cyclists</strong> who know the trails and gravel roads around Bergen.</li>
+</ul>
+<p>April in western Norway means rain and, on the high ground, possibly snow. The plan stays light and flexible.</p>
+</div>""") + section(f"""
+<div class="callout" id="bergen-tips">
+<h2>Know Bergen?</h2>
+<p>If you&rsquo;ve been, or you climb, run or ride there, I&rsquo;d love to hear from you: a crag, a trail, a person to meet, a caf&eacute; for after. Email <a href="mailto:{EMAIL}?subject={BERGEN_SUBJECT}"><code>{EMAIL}</code></a> with &ldquo;Bergen 2027&rdquo; in the subject.</p>
+<div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={BERGEN_SUBJECT}">Share a Tip &rarr;</a></div>
+</div>""")
+
+bergen27_it = trip_head("2027-it.html", "2027", "Bergen", "Un primo sguardo in solitaria sulle montagne e i fiordi intorno a Bergen, durante la One Ocean Week.") + section("""
+<div class="prose">
+<h2>Un primo sguardo in solitaria</h2>
+<p>Ad aprile sar&ograve; a Bergen per la <strong>One Ocean Week</strong> (dal 17 al 23 aprile 2027), la settimana di conferenze ed eventi della citt&agrave; dedicata a un oceano sostenibile. Seguir&ograve; la conferenza, mi ritaglier&ograve; qualche ora durante la settimana e aggiunger&ograve; qualche giorno prima, dopo o entrambi, per esplorare le montagne e i fiordi intorno alla citt&agrave;.</p>
+<p>Questo &egrave; un viaggio esplorativo in solitaria, come la mia prima volta a Karpathos nel 2026. L&rsquo;obiettivo &egrave; tornarci nel 2028 con i Fab Riders, un paio di volte, come faremo con Karpathos l&rsquo;anno prossimo.</p>
+<h3>Cosa vorrei trovare</h3>
+<ul class="list">
+<li><strong>Arrampicatori</strong> con cui condividere una giornata in falesia. Il granito e lo gneiss intorno a Bergen, dalla costa di &Oslash;ygarden alle vie lunghe storiche di Telnes e Hagenes, sono in cima alla mia lista.</li>
+<li><strong>Trail runner</strong> con cui correre sulle montagne sopra la citt&agrave;: Vidden, l&rsquo;altopiano tra Ulriken e Fl&oslash;yen, e quello che corrono i locali quando nessuno li guarda.</li>
+<li><strong>Ciclisti</strong> che conoscono i sentieri e le strade bianche intorno a Bergen.</li>
+</ul>
+<p>Aprile nella Norvegia occidentale vuol dire pioggia e, in quota, forse neve. Il programma resta leggero e flessibile.</p>
+</div>""") + section(f"""
+<div class="callout" id="bergen-tips">
+<h2>Conosci Bergen?</h2>
+<p>Se ci sei stato, o ci arrampichi, corri o pedali, mi piacerebbe sentirti: una falesia, un sentiero, una persona da incontrare, un caff&egrave; per il dopo. Scrivi a <a href="mailto:{EMAIL}?subject={BERGEN_SUBJECT}"><code>{EMAIL}</code></a> con &ldquo;Bergen 2027&rdquo; nell&rsquo;oggetto.</p>
+<div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={BERGEN_SUBJECT}">Mandami un consiglio &rarr;</a></div>
+</div>""")
+
+
+# 2027 overview: one card per trip, each linking to its own page. Add a trip = add a card and its page.
+def trip_cards(items):
+    cards = "".join(f'<div class="card place"><span class="tag">{tag}</span><h3><a href="{href}">{name}</a></h3>'
+                    f'<p>{text}</p><a class="more" href="{href}">{more} &rarr;</a></div>' for name, tag, text, href, more in items)
+    return f'<div class="grid">{cards}</div>'
+
+
+plans27 = head("2027", "Where we&rsquo;re heading next year. Each trip has its own page. Dates come after people.") + section("""
+<div class="prose">
+<h2>The Trips</h2>
+<p>Some trips are group trips, built by expression of interest and invitation only, so that everyone shares a similar ability, the same values and the same reason for going. Some are solo scouting trips, where I go first to see if a place is worth sharing. Tips and local contacts are always welcome.</p>
+</div>""" + trip_cards([
+    ("North Karpathos, Greece", "Group &middot; End of May and July to August", "Two trips of almost a week from Diafani: the old paths of the north, ancient Vroukounda, Tristomo, and Saria by boat, with nights out if the crew wants them. By invitation.", "trip-karpathos-2027.html", "Karpathos 2027"),
+    ("Bergen, Norway", "Solo scouting &middot; April", "A first look around One Ocean Week: crags, mountain trails and fjords around the city, ahead of group trips in 2028. Know Bergen? Share a tip.", "trip-bergen-2027.html", "Bergen 2027"),
+])) + section("""
+<div class="callout"><h3>More to come</h3><p>Other trips will join this page as they take shape. Get in touch to hear about them first.</p><a class="btn" href="join.html#contact">Get in Touch &rarr;</a></div>""")
+
+plans27_it = head("2027", "Dove andiamo l&rsquo;anno prossimo. Ogni viaggio ha la sua pagina. Prima vengono le persone, poi le date.") + section("""
+<div class="prose">
+<h2>I viaggi</h2>
+<p>Alcuni sono viaggi di gruppo, che nascono da manifestazioni di interesse e solo su invito, perch&eacute; tutti abbiano un livello simile, gli stessi valori e lo stesso motivo per partire. Altri sono viaggi esplorativi in solitaria, in cui vado prima io a vedere se un posto vale la pena di essere condiviso. Consigli e contatti locali sono sempre benvenuti.</p>
+</div>""" + trip_cards([
+    ("Karpathos del nord, Grecia", "Gruppo &middot; Fine maggio e luglio-agosto", "Due viaggi di quasi una settimana da Diafani: le vecchie mulattiere del nord, l&rsquo;antica Vroukounda, Tristomo e Saria in barca, con notti fuori se il gruppo lo vuole. Su invito.", "trip-karpathos-2027-it.html", "Karpathos 2027"),
+    ("Bergen, Norvegia", "Esplorativo in solitaria &middot; Aprile", "Un primo sguardo durante la One Ocean Week: falesie, sentieri di montagna e fiordi intorno alla citt&agrave;, in vista dei viaggi di gruppo del 2028. Conosci Bergen? Mandami un consiglio.", "trip-bergen-2027-it.html", "Bergen 2027"),
+])) + section("""
+<div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questa pagina man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join-it.html#contact">Scrivici &rarr;</a></div>""")
+
 notfound = head("Off the trail", "This page doesn&rsquo;t exist, or it moved when the site was rebuilt.") + section(
     '<div class="btn-row"><a class="btn" href="index.html">Back to Home</a><a class="btn ghost" href="join.html">Join Us</a></div>')
 
@@ -403,6 +601,9 @@ PAGES = {
     "climb.html": ("Climb | Fab Rides", "Indoor walls and outdoor crags. Building strength, technique, and trust, one move at a time.", climb),
     "ski.html": ("Ski | Fab Rides", "Winter adventures in the Alps. From resort days to backcountry ski touring.", ski),
     "where-we-gather.html": ("Where We Gather | Fab Rides", "Car parks, crags, trail heads, mountain huts: the geography of Fab Rides, from Winchester to Valtellina.", gather),
+    "2027.html": ("2027 | Fab Rides", "Fab Rides in 2027: the trips we are planning, each with its own page.", plans27),
+    "trip-karpathos-2027.html": ("North Karpathos 2027 | Fab Rides", "Two trips to the wild north of Karpathos in 2027, end of May and July to August. By expression of interest and invitation only.", karpathos27),
+    "trip-bergen-2027.html": ("Bergen 2027 | Fab Rides", "A solo scouting trip around Bergen during One Ocean Week, April 2027. Climbers, trail runners and cyclists: tips welcome.", bergen27),
     "join.html": ("Join Us | Fab Rides", "No membership form. No subscription. Just show up and see if this feels like your kind of people.", join),
     "404.html": ("Page not found | Fab Rides", "Page not found.", notfound),
 }
@@ -448,6 +649,11 @@ helpers_it = SimpleNamespace(
     rhythm_note=lambda: rhythm_note("it"),
 )
 PAGES_IT = pages_it.build(helpers_it)
+PAGES_IT.update({
+    "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
+    "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
+    "trip-bergen-2027-it.html": ("Bergen 2027 | Fab Rides", "Un viaggio esplorativo in solitaria intorno a Bergen durante la One Ocean Week, aprile 2027. Arrampicatori, trail runner e ciclisti: consigli benvenuti.", bergen27_it),
+})
 for key, p in PLACES_IT.items():
     PAGES_IT[f"place-{key}-it.html"] = (f'{p["name"]} | Fab Rides', p["tagline"], place_page(p, "it"))
 
