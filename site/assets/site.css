@@ -66,11 +66,15 @@ a:focus-visible, label:focus-visible, .btn:focus-visible { outline: 3px solid va
 .site-nav a { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
 .site-nav .ext::after { content: " \2197"; }
+/* EN / IT language switch, last item in the menu */
+.site-nav a.lang { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: var(--radius); padding: 4px 10px; letter-spacing: .1em; }
+.site-nav a.lang:hover { filter: brightness(1.1); }
 @media (max-width: 760px) {
   .nav-btn { display: inline-block; }
   .site-nav { display: none; flex-basis: 100%; }
   .site-nav ul { flex-direction: column; gap: 2px; padding-block: 8px; }
   .site-nav a { display: block; padding: 8px 0; }
+  .site-nav a.lang { display: inline-block; margin-top: 6px; padding: 6px 14px; }
   .nav-toggle:checked ~ .site-nav { display: block; }
   .nav-toggle:focus-visible + .nav-btn { outline: 3px solid var(--larch); outline-offset: 3px; }
 }
