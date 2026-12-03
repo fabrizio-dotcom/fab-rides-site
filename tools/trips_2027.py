@@ -174,7 +174,7 @@ def build(h):
 <p>Our main objective is Craig yr Ysfa, a big mountain crag on the east face of Carnedd Llywelyn, in the quiet Carneddau. It faces south-east, keeps the sun from dawn until late afternoon and has little seepage after rain. Agrippa is the route that brings me here.</p>
 <h3>Objectives on Craig yr Ysfa</h3>
 <ul class="list">
-<li><strong>Agrippa:</strong> the reason we&rsquo;re going.</li>
+<li><strong>Agrippa:</strong> the reason we&rsquo;re going. Four pitches of 5a, about 113 metres, up to the Bilberry Ledge. It asks for technique and a steady head, and the rock can be lichenous.</li>
 <li><strong>Amphitheatre Buttress (VD ***):</strong> nearly 300 metres of ridge, a contender for the best Very Difficult in the UK.</li>
 <li><strong>Great Gully (S ***):</strong> the chimney line first climbed in 1900.</li>
 <li><strong>Pinnacle Wall (S 4a ***):</strong> the classic upper wall.</li>
@@ -197,7 +197,7 @@ def build(h):
 <p>Il nostro obiettivo principale &egrave; Craig yr Ysfa, una grande parete di montagna sul versante est del Carnedd Llywelyn, nei tranquilli Carneddau. &Egrave; esposta a sud-est, prende il sole dall&rsquo;alba al tardo pomeriggio e dopo la pioggia resta poco bagnata. Agrippa &egrave; la via che mi porta qui.</p>
 <h3>Obiettivi su Craig yr Ysfa</h3>
 <ul class="list">
-<li><strong>Agrippa:</strong> il motivo per cui andiamo.</li>
+<li><strong>Agrippa:</strong> il motivo per cui andiamo. Quattro tiri di 5a, circa 113 metri, fino al Bilberry Ledge. Chiede tecnica e sangue freddo, e la roccia pu&ograve; essere coperta di licheni.</li>
 <li><strong>Amphitheatre Buttress (VD ***):</strong> quasi 300 metri di cresta, candidata a miglior Very Difficult del Regno Unito.</li>
 <li><strong>Great Gully (S ***):</strong> la linea di camini salita per la prima volta nel 1900.</li>
 <li><strong>Pinnacle Wall (S 4a ***):</strong> la classica della parete superiore.</li>
