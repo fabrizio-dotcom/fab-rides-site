@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pages_it
+import trips_2027
 from places import LINKS, PLACES
 from places_it import LINKS_IT, PLACES_IT
 
@@ -22,7 +23,8 @@ EMAIL = "fab@fab-rides.co.uk"
 
 NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "2027.html", "join.html"]
 # Pages that sit under a menu item (the item stays highlighted on them).
-NAV_PARENT = {"trip-karpathos-2027.html": "2027.html", "trip-bergen-2027.html": "2027.html"}
+# Every trip-*.html page sits under the 2027 menu item.
+NAV_PARENT = {}
 
 # English is the main version. Every page has an Italian twin with the same name plus "-it"
 # (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
@@ -61,7 +63,7 @@ def page(slug, title, desc, body, lang="en"):
     cur = ' aria-current="page"'
     sfx = (lambda x: it_slug(x)) if lang == "it" else (lambda x: x)
     base = other_slug(slug, lang) if lang == "it" else slug
-    here = NAV_PARENT.get(base, base)
+    here = "2027.html" if base.startswith("trip-") else NAV_PARENT.get(base, base)
     links = "\n".join(
         f'        <li><a href="{sfx(h)}"{cur if h == here else ""}>{label}</a></li>' for h, label in zip(NAV, t["nav"]))
     switch = (f'        <li><a class="lang" href="{other_slug(slug, lang)}" hreflang="{t["switch_lang"]}" '
@@ -565,32 +567,60 @@ bergen27_it = trip_head("2027-it.html", "2027", "Bergen", "Un primo sguardo in s
 </div>""")
 
 
-# 2027 overview: one card per trip, each linking to its own page. Add a trip = add a card and its page.
-def trip_cards(items):
-    cards = "".join(f'<div class="card place"><span class="tag">{tag}</span><h3><a href="{href}">{name}</a></h3>'
-                    f'<p>{text}</p><a class="more" href="{href}">{more} &rarr;</a></div>' for name, tag, text, href, more in items)
-    return f'<div class="grid">{cards}</div>'
+# 2027 overview: the programme, month by month. Add a trip = a row here and its page in tools/trips_2027.py.
+# (month EN, month IT, trip slug, name EN, name IT, what EN, what IT, kind EN, kind IT)
+PROGRAMME_27 = [
+    ("February", "Febbraio", "trip-valgerola-2027", "Valgerola", "Valgerola", "Ski touring", "Scialpinismo", "Group long weekend", "Weekend lungo di gruppo"),
+    ("March", "Marzo", "trip-skis-and-rock-2027", "Skis and Rock: Bergamasque Alps or Spluga, and Lecco", "Sci e roccia: Orobie bergamasche o Spluga, e Lecco", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo"),
+    ("April", "Aprile", "trip-bergen-2027", "Bergen, Norway", "Bergen, Norvegia", "Mountains and fjords around One Ocean Week", "Montagne e fiordi durante la One Ocean Week", "Solo scouting", "Esplorativo in solitaria"),
+    ("May", "Maggio", "trip-forni-2027", "Valle dei Forni", "Valle dei Forni", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo"),
+    ("End of May", "Fine maggio", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito"),
+    ("June", "Giugno", "trip-sicily-2027", "Sicily", "Sicilia", "Sport climbing", "Arrampicata sportiva", "Group long weekend", "Weekend lungo di gruppo"),
+    ("June, maybe September", "Giugno, forse settembre", "trip-snowdonia-2027", "Snowdonia: Craig yr Ysfa", "Snowdonia: Craig yr Ysfa", "Mountain trad", "Trad di montagna", "Group long weekend", "Weekend lungo di gruppo"),
+    ("July", "Luglio", "trip-schiara-2027", "Schiara, Dolomiti Bellunesi", "Schiara, Dolomiti Bellunesi", "Via ferrata, nights out", "Vie ferrate, notti fuori", "Group long weekend", "Weekend lungo di gruppo"),
+    ("July to August", "Luglio-agosto", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito"),
+]
 
 
-plans27 = head("2027", "Where we&rsquo;re heading next year. Each trip has its own page. Dates come after people.") + section("""
+def programme_table(lang):
+    i = 1 if lang == "it" else 0
+    sfx = "-it" if lang == "it" else ""
+    heads = ["Quando", "Viaggio", "Cosa", "Formato"] if lang == "it" else ["When", "Trip", "What", "Format"]
+    rows = [[f"<strong>{r[0 + i]}</strong>", f'<a href="{r[2]}{sfx}.html">{r[3 + i]}</a>', r[5 + i], r[7 + i]] for r in PROGRAMME_27]
+    return table(heads, rows)
+
+
+plans27 = head("2027", "The Fab Rides programme for next year. Months for now; dates come after people.") + section("""
 <div class="prose">
-<h2>The Trips</h2>
-<p>Some trips are group trips, built by expression of interest and invitation only, so that everyone shares a similar ability, the same values and the same reason for going. Some are solo scouting trips, where I go first to see if a place is worth sharing. Tips and local contacts are always welcome.</p>
-</div>""" + trip_cards([
-    ("North Karpathos, Greece", "Group &middot; End of May and July to August", "Two trips of almost a week from Diafani: the old paths of the north, ancient Vroukounda, Tristomo, and Saria by boat, with nights out if the crew wants them. By invitation.", "trip-karpathos-2027.html", "Karpathos 2027"),
-    ("Bergen, Norway", "Solo scouting &middot; April", "A first look around One Ocean Week: crags, mountain trails and fjords around the city, ahead of group trips in 2028. Know Bergen? Share a tip.", "trip-bergen-2027.html", "Bergen 2027"),
-])) + section("""
-<div class="callout"><h3>More to come</h3><p>Other trips will join this page as they take shape. Get in touch to hear about them first.</p><a class="btn" href="join.html#contact">Get in Touch &rarr;</a></div>""")
-
-plans27_it = head("2027", "Dove andiamo l&rsquo;anno prossimo. Ogni viaggio ha la sua pagina. Prima vengono le persone, poi le date.") + section("""
+<h2>The Programme</h2>
+<p>Long weekends in the mountains of Italy and the UK, two longer trips to North Karpathos, and a solo scouting trip to Bergen. Each trip has its own page: open it and tell us you&rsquo;re interested.</p>
+</div>""" + programme_table("en")) + section("""
 <div class="prose">
-<h2>I viaggi</h2>
-<p>Alcuni sono viaggi di gruppo, che nascono da manifestazioni di interesse e solo su invito, perch&eacute; tutti abbiano un livello simile, gli stessi valori e lo stesso motivo per partire. Altri sono viaggi esplorativi in solitaria, in cui vado prima io a vedere se un posto vale la pena di essere condiviso. Consigli e contatti locali sono sempre benvenuti.</p>
-</div>""" + trip_cards([
-    ("Karpathos del nord, Grecia", "Gruppo &middot; Fine maggio e luglio-agosto", "Due viaggi di quasi una settimana da Diafani: le vecchie mulattiere del nord, l&rsquo;antica Vroukounda, Tristomo e Saria in barca, con notti fuori se il gruppo lo vuole. Su invito.", "trip-karpathos-2027-it.html", "Karpathos 2027"),
-    ("Bergen, Norvegia", "Esplorativo in solitaria &middot; Aprile", "Un primo sguardo durante la One Ocean Week: falesie, sentieri di montagna e fiordi intorno alla citt&agrave;, in vista dei viaggi di gruppo del 2028. Conosci Bergen? Mandami un consiglio.", "trip-bergen-2027-it.html", "Bergen 2027"),
-])) + section("""
-<div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questa pagina man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join-it.html#contact">Scrivici &rarr;</a></div>""")
+<h2>How It Works</h2>
+<ul class="list">
+<li><strong>Express your interest</strong> on the trip&rsquo;s page, by email. It&rsquo;s the start of a conversation, not a booking.</li>
+<li><strong>Groups come together by invitation,</strong> so that everyone shares a similar ability, the same values and the same reason for going.</li>
+<li><strong>Dates follow,</strong> once we know who&rsquo;s coming and when they&rsquo;re free.</li>
+<li><strong>Costs are shared fairly and openly.</strong> You&rsquo;ll know what a trip costs, and what that covers, before you commit.</li>
+</ul>
+</div>""") + section("""
+<div class="callout"><h3>More to come</h3><p>Other trips will join this programme as they take shape. Get in touch to hear about them first.</p><a class="btn" href="join.html#contact">Get in Touch &rarr;</a></div>""")
+
+plans27_it = head("2027", "Il programma di Fab Rides per l&rsquo;anno prossimo. Per ora i mesi; prima vengono le persone, poi le date.") + section("""
+<div class="prose">
+<h2>Il programma</h2>
+<p>Weekend lunghi sulle montagne d&rsquo;Italia e del Regno Unito, due viaggi pi&ugrave; lunghi nel nord di Karpathos, e un viaggio esplorativo in solitaria a Bergen. Ogni viaggio ha la sua pagina: aprila e dicci che ti interessa.</p>
+</div>""" + programme_table("it")) + section("""
+<div class="prose">
+<h2>Come funziona</h2>
+<ul class="list">
+<li><strong>Manifesta il tuo interesse</strong> dalla pagina del viaggio, via email. &Egrave; l&rsquo;inizio di una conversazione, non una prenotazione.</li>
+<li><strong>I gruppi si formano su invito,</strong> perch&eacute; tutti abbiano un livello simile, gli stessi valori e lo stesso motivo per partire.</li>
+<li><strong>Le date arrivano dopo,</strong> quando sappiamo chi viene e quando &egrave; libero.</li>
+<li><strong>I costi si dividono in modo equo e trasparente.</strong> Saprai quanto costa un viaggio, e cosa copre, prima di impegnarti.</li>
+</ul>
+</div>""") + section("""
+<div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questo programma man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join-it.html#contact">Scrivici &rarr;</a></div>""")
 
 notfound = head("Off the trail", "This page doesn&rsquo;t exist, or it moved when the site was rebuilt.") + section(
     '<div class="btn-row"><a class="btn" href="index.html">Back to Home</a><a class="btn ghost" href="join.html">Join Us</a></div>')
@@ -648,7 +678,10 @@ helpers_it = SimpleNamespace(
     winter_notice=lambda href: winter_notice(href, "it"),
     rhythm_note=lambda: rhythm_note("it"),
 )
+trips_en, trips_it = trips_2027.build(SimpleNamespace(trip_head=trip_head, section=section, EMAIL=EMAIL))
+PAGES.update(trips_en)
 PAGES_IT = pages_it.build(helpers_it)
+PAGES_IT.update(trips_it)
 PAGES_IT.update({
     "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
     "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
