@@ -4,7 +4,11 @@ Place content lives in tools/places.py.
 site/assets/site.css is edited by hand; every HTML page is generated from this file."""
 from pathlib import Path
 
+from types import SimpleNamespace
+
+import pages_it
 from places import LINKS, PLACES
+from places_it import LINKS_IT, PLACES_IT
 
 OUT = Path(__file__).resolve().parent.parent / "site"
 # Images live in site/assets/img (web copies made from Fabrizio's originals; sources stay off the repo).
@@ -16,8 +20,32 @@ OG_IMAGE = "https://fab-rides.co.uk/assets/img/og-pale.jpg"
 FFFN = "https://fabrizio.deliberali.com/fffn"
 EMAIL = "fab@fab-rides.co.uk"
 
-NAV = [("index.html", "Home"), ("ride.html", "Ride"), ("climb.html", "Climb"), ("ski.html", "Ski"),
-       ("where-we-gather.html", "Where We Gather"), ("join.html", "Join Us")]
+NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "join.html"]
+
+# English is the main version. Every page has an Italian twin with the same name plus "-it"
+# (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
+T = {
+    "en": {"html_lang": "en-GB", "skip": "Skip to content", "menu": "Menu", "menu_label": "Show menu",
+           "nav": ["Home", "Ride", "Climb", "Ski", "Where We Gather", "Join Us"], "field_notes": "Field Notes",
+           "switch_code": "IT", "switch_lang": "it", "switch_label": "Leggi questa pagina in italiano",
+           "footer": "&copy; 2026 Fab Rides &middot; Winchester &amp; the Alps &middot; Run by Fab Campaigns Ltd, registered in England and Wales, company no. 10302961",
+           "touch": "Get in touch", "fffn": "Fab&rsquo;s Friday Field Notes"},
+    "it": {"html_lang": "it", "skip": "Vai al contenuto", "menu": "Menu", "menu_label": "Mostra il menu",
+           "nav": ["Home", "Bici", "Arrampicata", "Sci", "Dove ci ritroviamo", "Unisciti a noi"], "field_notes": "Field Notes",
+           "switch_code": "EN", "switch_lang": "en", "switch_label": "Read this page in English",
+           "footer": "&copy; 2026 Fab Rides &middot; Winchester e le Alpi &middot; Gestito da Fab Campaigns Ltd, registrata in Inghilterra e Galles, numero 10302961",
+           "touch": "Scrivici", "fffn": "Fab&rsquo;s Friday Field Notes"},
+}
+
+
+def it_slug(slug):
+    return slug.replace(".html", "-it.html")
+
+
+def other_slug(slug, lang):
+    if lang == "it":
+        return slug.replace("-it.html", ".html")
+    return "index-it.html" if slug == "404.html" else it_slug(slug)
 
 
 import hashlib
@@ -26,12 +54,17 @@ import hashlib
 CSS_VERSION = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
 
 
-def page(slug, title, desc, body):
+def page(slug, title, desc, body, lang="en"):
+    t = T[lang]
     cur = ' aria-current="page"'
+    sfx = (lambda x: it_slug(x)) if lang == "it" else (lambda x: x)
     links = "\n".join(
-        f'        <li><a href="{h}"{cur if h == slug else ""}>{t}</a></li>' for h, t in NAV)
+        f'        <li><a href="{sfx(h)}"{cur if sfx(h) == slug else ""}>{label}</a></li>' for h, label in zip(NAV, t["nav"]))
+    switch = (f'        <li><a class="lang" href="{other_slug(slug, lang)}" hreflang="{t["switch_lang"]}" '
+              f'lang="{t["switch_lang"]}" aria-label="{t["switch_label"]}">{t["switch_code"]}</a></li>')
+    home, join = sfx("index.html"), sfx("join.html")
     return f"""<!doctype html>
-<html lang="en-GB">
+<html lang="{t["html_lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,16 +82,17 @@ def page(slug, title, desc, body):
 <link rel="stylesheet" href="assets/site.css?v={CSS_VERSION}">
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="{LOGO}" alt="" width="40" height="40"><span>Fab Rides</span></a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
-    <label for="nav-toggle" class="nav-btn">Menu</label>
+    <a class="brand" href="{home}"><img src="{LOGO}" alt="" width="40" height="40"><span>Fab Rides</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="{t["menu_label"]}">
+    <label for="nav-toggle" class="nav-btn">{t["menu"]}</label>
     <nav class="site-nav" aria-label="Main">
       <ul>
 {links}
-        <li><a class="ext" href="{FFFN}">Field Notes</a></li>
+        <li><a class="ext" href="{FFFN}">{t["field_notes"]}</a></li>
+{switch}
       </ul>
     </nav>
   </div>
@@ -68,8 +102,8 @@ def page(slug, title, desc, body):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; 2026 Fab Rides &middot; Winchester &amp; the Alps &middot; Run by Fab Campaigns Ltd, registered in England and Wales, company no. 10302961</span>
-    <span><a href="join.html">Get in touch</a> &middot; <a href="{FFFN}">Fab&rsquo;s Friday Field Notes</a></span>
+    <span>{t["footer"]}</span>
+    <span><a href="{join}">{t["touch"]}</a> &middot; <a href="{FFFN}">{t["fffn"]}</a></span>
   </div>
 </footer>
 </body>
@@ -81,17 +115,20 @@ def head(title, sub):
     return f"""<div class="page-head"><div class="wrap"><h1>{title}</h1><p>{sub}</p></div></div>"""
 
 
-def place_url(name):
-    return f"place-{LINKS[name]}.html"
+def place_url(name, lang="en"):
+    links = LINKS_IT if lang == "it" else LINKS
+    return f"place-{links[name]}{'-it' if lang == 'it' else ''}.html"
 
 
-def places(items):
+def places(items, lang="en"):
+    links = LINKS_IT if lang == "it" else LINKS
+    more_word = "Scopri" if lang == "it" else "More about"
     cards = []
     for name, tag, text in items:
-        if name in LINKS:
-            title = f'<h4><a href="{place_url(name)}">{name}</a></h4>'
+        if name in links:
+            title = f'<h4><a href="{place_url(name, lang)}">{name}</a></h4>'
             short = "QECP" if name.startswith("Queen Elizabeth") else name.split(" / ")[0].split(",")[0]
-            more = f'<a class="more" href="{place_url(name)}">More about {short} &rarr;</a>'
+            more = f'<a class="more" href="{place_url(name, lang)}">{more_word} {short} &rarr;</a>'
         else:
             title, more = f"<h4>{name}</h4>", ""
         cards.append(f'<div class="card place"><span class="tag">{tag}</span>{title}<p>{text}</p>{more}</div>')
@@ -113,9 +150,17 @@ def section(inner):
 WINTER_PAUSE = True
 
 
-def winter_notice(contact_href):
+def winter_notice(contact_href, lang="en"):
     if not WINTER_PAUSE:
         return ""
+    if lang == "it":
+        return section(f"""<div class="notice">
+<p class="eyebrow">Fino alla fine di gennaio</p>
+<h2>Stagione di ricostruzione</h2>
+<p>Ogni anno di montagna ha i suoi mesi tranquilli, e questo inverno &egrave; il nostro. Fino alla fine di gennaio vengono prima gli impegni personali e di lavoro, e ci prendiamo il tempo per recuperare e ricostruire.</p>
+<p>Per ora non c&rsquo;&egrave; un calendario fisso: le sessioni di arrampicata restano piccole, le uscite in bici sono meno, e i chilometri pi&ugrave; lenti. Qualche giornata ci sar&agrave; comunque, in piccoli gruppi e con poco preavviso. <a href="{contact_href}">Scrivici</a> per sapere cosa c&rsquo;&egrave; in programma.</p>
+<p><strong>Il ritmo completo torna a febbraio.</strong></p>
+</div>""")
     return section(f"""<div class="notice">
 <p class="eyebrow">Until the end of January</p>
 <h2>Rebuilding season</h2>
@@ -125,8 +170,12 @@ def winter_notice(contact_href):
 </div>""")
 
 
-def rhythm_note():
-    return '<p class="note">Paused this winter: our regular rhythm returns in February.</p>' if WINTER_PAUSE else ""
+def rhythm_note(lang="en"):
+    if not WINTER_PAUSE:
+        return ""
+    if lang == "it":
+        return '<p class="note">In pausa quest&rsquo;inverno: il nostro ritmo regolare torna a febbraio.</p>'
+    return '<p class="note">Paused this winter: our regular rhythm returns in February.</p>'
 
 
 # ---------------- Home ----------------
@@ -360,9 +409,20 @@ PAGES = {
 
 
 
-def place_page(p):
+PLACE_UI = {
+    "en": {"gather": "where-we-gather.html", "gather_label": "Where We Gather", "join": "join.html",
+           "come": "Come along", "come_text": "Sessions and trips are announced in the Signal group. Get in touch and we&rsquo;ll add you.",
+           "join_btn": "Join Us", "all": "All places"},
+    "it": {"gather": "where-we-gather-it.html", "gather_label": "Dove ci ritroviamo", "join": "join-it.html",
+           "come": "Vieni con noi", "come_text": "Uscite e viaggi vengono annunciati nel gruppo Signal. Scrivici e ti aggiungiamo.",
+           "join_btn": "Unisciti a noi", "all": "Tutti i posti"},
+}
+
+
+def place_page(p, lang="en"):
+    u = PLACE_UI[lang]
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["facts"])
-    body = (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="where-we-gather.html">Where We Gather</a></p>'
+    body = (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="{u["gather"]}">{u["gather_label"]}</a></p>'
             f'<h1>{p["name"]}</h1><p>{p["tagline"]}</p></div></div>')
     if p.get("draft"):
         qs = "".join(f"<li>{q}</li>" for q in p["draft"])
@@ -371,17 +431,34 @@ def place_page(p):
     body += section(f'<dl class="facts">{facts}</dl>')
     prose = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in paras) for h, paras in p["sections"])
     body += section(f'<div class="prose">{prose}</div>')
-    body += section('<div class="callout"><h3>Come along</h3><p>Sessions and trips are announced in the Signal group. '
-                    'Get in touch and we&rsquo;ll add you.</p><div class="btn-row"><a class="btn" href="join.html">Join Us &rarr;</a>'
-                    '<a class="btn ghost" href="where-we-gather.html">All places</a></div></div>')
+    body += section(f'<div class="callout"><h3>{u["come"]}</h3><p>{u["come_text"]}</p>'
+                    f'<div class="btn-row"><a class="btn" href="{u["join"]}">{u["join_btn"]} &rarr;</a>'
+                    f'<a class="btn ghost" href="{u["gather"]}">{u["all"]}</a></div></div>')
     return body
 
 
 for key, p in PLACES.items():
     PAGES[f"place-{key}.html"] = (f'{p["name"]} | Fab Rides', p["tagline"].replace("&rsquo;", "’"), place_page(p))
 
+# ---------------- Italian twins ----------------
+helpers_it = SimpleNamespace(
+    head=head, section=section, table=table, HERO=HERO, HERO_SRCSET=HERO_SRCSET, FFFN=FFFN, EMAIL=EMAIL,
+    places=lambda items: places(items, "it"),
+    winter_notice=lambda href: winter_notice(href, "it"),
+    rhythm_note=lambda: rhythm_note("it"),
+)
+PAGES_IT = pages_it.build(helpers_it)
+for key, p in PLACES_IT.items():
+    PAGES_IT[f"place-{key}-it.html"] = (f'{p["name"]} | Fab Rides', p["tagline"], place_page(p, "it"))
+
+# Every English page except 404 must have an Italian twin, and the other way round.
+missing = sorted({it_slug(s) for s in PAGES if s != "404.html"} ^ set(PAGES_IT))
+assert not missing, f"English and Italian pages out of step: {missing}"
+
 for slug, (title, desc, body) in PAGES.items():
     (OUT / slug).write_text(page(slug, title, desc, body), encoding="utf-8")
+for slug, (title, desc, body) in PAGES_IT.items():
+    (OUT / slug).write_text(page(slug, title, desc, body, "it"), encoding="utf-8")
 
 # Old WordPress URLs with trailing slash / feeds -> new pages (Cloudflare Pages _redirects syntax)
 (OUT / "_redirects").write_text("""/feed / 301
