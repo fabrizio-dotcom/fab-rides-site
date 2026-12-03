@@ -4,7 +4,11 @@ Place content lives in tools/places.py.
 site/assets/site.css is edited by hand; every HTML page is generated from this file."""
 from pathlib import Path
 
+from types import SimpleNamespace
+
+import pages_it
 from places import LINKS, PLACES
+from places_it import LINKS_IT, PLACES_IT
 
 OUT = Path(__file__).resolve().parent.parent / "site"
 # Images live in site/assets/img (web copies made from Fabrizio's originals; sources stay off the repo).
@@ -16,12 +20,34 @@ OG_IMAGE = "https://fab-rides.co.uk/assets/img/og-pale.jpg"
 FFFN = "https://fabrizio.deliberali.com/fffn"
 EMAIL = "fab@fab-rides.co.uk"
 
-NAV = [("index.html", "Home"), ("ride.html", "Ride"), ("climb.html", "Climb"), ("ski.html", "Ski"),
-       ("where-we-gather.html", "Where We Gather"), ("2027.html", "2027"), ("join.html", "Join Us")]
-# Pages written in another language: slug -> (lang attribute, nav item to highlight).
-LANG = {"2027-it.html": ("it", "2027.html"),
-        "trip-karpathos-2027.html": ("en-GB", "2027.html"), "trip-karpathos-2027-it.html": ("it", "2027.html"),
-        "trip-bergen-2027.html": ("en-GB", "2027.html"), "trip-bergen-2027-it.html": ("it", "2027.html")}
+NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "2027.html", "join.html"]
+# Pages that sit under a menu item (the item stays highlighted on them).
+NAV_PARENT = {"trip-karpathos-2027.html": "2027.html", "trip-bergen-2027.html": "2027.html"}
+
+# English is the main version. Every page has an Italian twin with the same name plus "-it"
+# (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
+T = {
+    "en": {"html_lang": "en-GB", "skip": "Skip to content", "menu": "Menu", "menu_label": "Show menu",
+           "nav": ["Home", "Ride", "Climb", "Ski", "Where We Gather", "2027", "Join Us"], "field_notes": "Field Notes",
+           "switch_code": "IT", "switch_lang": "it", "switch_label": "Leggi questa pagina in italiano",
+           "footer": "&copy; 2026 Fab Rides &middot; Winchester &amp; the Alps &middot; Run by Fab Campaigns Ltd, registered in England and Wales, company no. 10302961",
+           "touch": "Get in touch", "fffn": "Fab&rsquo;s Friday Field Notes"},
+    "it": {"html_lang": "it", "skip": "Vai al contenuto", "menu": "Menu", "menu_label": "Mostra il menu",
+           "nav": ["Home", "Bici", "Arrampicata", "Sci", "Dove ci ritroviamo", "2027", "Unisciti a noi"], "field_notes": "Field Notes",
+           "switch_code": "EN", "switch_lang": "en", "switch_label": "Read this page in English",
+           "footer": "&copy; 2026 Fab Rides &middot; Winchester e le Alpi &middot; Gestito da Fab Campaigns Ltd, registrata in Inghilterra e Galles, numero 10302961",
+           "touch": "Scrivici", "fffn": "Fab&rsquo;s Friday Field Notes"},
+}
+
+
+def it_slug(slug):
+    return slug.replace(".html", "-it.html")
+
+
+def other_slug(slug, lang):
+    if lang == "it":
+        return slug.replace("-it.html", ".html")
+    return "index-it.html" if slug == "404.html" else it_slug(slug)
 
 
 import hashlib
@@ -30,13 +56,19 @@ import hashlib
 CSS_VERSION = hashlib.sha256((OUT / "assets" / "site.css").read_bytes()).hexdigest()[:10]
 
 
-def page(slug, title, desc, body):
+def page(slug, title, desc, body, lang="en"):
+    t = T[lang]
     cur = ' aria-current="page"'
-    lang, nav_slug = LANG.get(slug, ("en-GB", slug))
+    sfx = (lambda x: it_slug(x)) if lang == "it" else (lambda x: x)
+    base = other_slug(slug, lang) if lang == "it" else slug
+    here = NAV_PARENT.get(base, base)
     links = "\n".join(
-        f'        <li><a href="{h}"{cur if h == nav_slug else ""}>{t}</a></li>' for h, t in NAV)
+        f'        <li><a href="{sfx(h)}"{cur if h == here else ""}>{label}</a></li>' for h, label in zip(NAV, t["nav"]))
+    switch = (f'        <li><a class="lang" href="{other_slug(slug, lang)}" hreflang="{t["switch_lang"]}" '
+              f'lang="{t["switch_lang"]}" aria-label="{t["switch_label"]}">{t["switch_code"]}</a></li>')
+    home, join = sfx("index.html"), sfx("join.html")
     return f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{t["html_lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,16 +86,17 @@ def page(slug, title, desc, body):
 <link rel="stylesheet" href="assets/site.css?v={CSS_VERSION}">
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="{LOGO}" alt="" width="40" height="40"><span>Fab Rides</span></a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
-    <label for="nav-toggle" class="nav-btn">Menu</label>
+    <a class="brand" href="{home}"><img src="{LOGO}" alt="" width="40" height="40"><span>Fab Rides</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="{t["menu_label"]}">
+    <label for="nav-toggle" class="nav-btn">{t["menu"]}</label>
     <nav class="site-nav" aria-label="Main">
       <ul>
 {links}
-        <li><a class="ext" href="{FFFN}">Field Notes</a></li>
+        <li><a class="ext" href="{FFFN}">{t["field_notes"]}</a></li>
+{switch}
       </ul>
     </nav>
   </div>
@@ -73,8 +106,8 @@ def page(slug, title, desc, body):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; 2026 Fab Rides &middot; Winchester &amp; the Alps &middot; Run by Fab Campaigns Ltd, registered in England and Wales, company no. 10302961</span>
-    <span><a href="join.html">Get in touch</a> &middot; <a href="{FFFN}">Fab&rsquo;s Friday Field Notes</a></span>
+    <span>{t["footer"]}</span>
+    <span><a href="{join}">{t["touch"]}</a> &middot; <a href="{FFFN}">{t["fffn"]}</a></span>
   </div>
 </footer>
 </body>
@@ -91,17 +124,20 @@ def trip_head(back_href, back_label, title, sub):
             f'<h1>{title}</h1><p>{sub}</p></div></div>')
 
 
-def place_url(name):
-    return f"place-{LINKS[name]}.html"
+def place_url(name, lang="en"):
+    links = LINKS_IT if lang == "it" else LINKS
+    return f"place-{links[name]}{'-it' if lang == 'it' else ''}.html"
 
 
-def places(items):
+def places(items, lang="en"):
+    links = LINKS_IT if lang == "it" else LINKS
+    more_word = "Scopri" if lang == "it" else "More about"
     cards = []
     for name, tag, text in items:
-        if name in LINKS:
-            title = f'<h4><a href="{place_url(name)}">{name}</a></h4>'
+        if name in links:
+            title = f'<h4><a href="{place_url(name, lang)}">{name}</a></h4>'
             short = "QECP" if name.startswith("Queen Elizabeth") else name.split(" / ")[0].split(",")[0]
-            more = f'<a class="more" href="{place_url(name)}">More about {short} &rarr;</a>'
+            more = f'<a class="more" href="{place_url(name, lang)}">{more_word} {short} &rarr;</a>'
         else:
             title, more = f"<h4>{name}</h4>", ""
         cards.append(f'<div class="card place"><span class="tag">{tag}</span>{title}<p>{text}</p>{more}</div>')
@@ -123,9 +159,17 @@ def section(inner):
 WINTER_PAUSE = True
 
 
-def winter_notice(contact_href):
+def winter_notice(contact_href, lang="en"):
     if not WINTER_PAUSE:
         return ""
+    if lang == "it":
+        return section(f"""<div class="notice">
+<p class="eyebrow">Fino alla fine di gennaio</p>
+<h2>Stagione di ricostruzione</h2>
+<p>Ogni anno di montagna ha i suoi mesi tranquilli, e questo inverno &egrave; il nostro. Fino alla fine di gennaio vengono prima gli impegni personali e di lavoro, e ci prendiamo il tempo per recuperare e ricostruire.</p>
+<p>Per ora non c&rsquo;&egrave; un calendario fisso: le sessioni di arrampicata restano piccole, le uscite in bici sono meno, e i chilometri pi&ugrave; lenti. Qualche giornata ci sar&agrave; comunque, in piccoli gruppi e con poco preavviso. <a href="{contact_href}">Scrivici</a> per sapere cosa c&rsquo;&egrave; in programma.</p>
+<p><strong>Il ritmo completo torna a febbraio.</strong></p>
+</div>""")
     return section(f"""<div class="notice">
 <p class="eyebrow">Until the end of January</p>
 <h2>Rebuilding season</h2>
@@ -135,8 +179,12 @@ def winter_notice(contact_href):
 </div>""")
 
 
-def rhythm_note():
-    return '<p class="note">Paused this winter: our regular rhythm returns in February.</p>' if WINTER_PAUSE else ""
+def rhythm_note(lang="en"):
+    if not WINTER_PAUSE:
+        return ""
+    if lang == "it":
+        return '<p class="note">In pausa quest&rsquo;inverno: il nostro ritmo regolare torna a febbraio.</p>'
+    return '<p class="note">Paused this winter: our regular rhythm returns in February.</p>'
 
 
 # ---------------- Home ----------------
@@ -360,7 +408,6 @@ K27_SUBJECT = "Karpathos%202027"
 
 karpathos27 = trip_head("2027.html", "2027", "North Karpathos", "Two trips of almost a week at the wild end of an island. By expression of interest and invitation only.") + section("""
 <div class="prose">
-<p class="note"><a href="trip-karpathos-2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
 <h2>2027 starts with an island</h2>
 <p>We&rsquo;re planning two trips of almost a week each to the north of Karpathos, in the Dodecanese: one at the <strong>end of May</strong>, one <strong>somewhere between July and August</strong>.</p>
 <p>There are no dates on this page yet, on purpose. Dates come after people. Right now it&rsquo;s a thought, and we&rsquo;re checking who wants to come and who is free.</p>
@@ -420,7 +467,6 @@ karpathos27 = trip_head("2027.html", "2027", "North Karpathos", "Two trips of al
 
 karpathos27_it = trip_head("2027-it.html", "2027", "Karpathos del nord", "Due viaggi di quasi una settimana all&rsquo;estremit&agrave; selvaggia di un&rsquo;isola. Su manifestazione di interesse e solo su invito.") + section("""
 <div class="prose">
-<p class="note"><a href="trip-karpathos-2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
 <h2>Il 2027 comincia da un&rsquo;isola</h2>
 <p>Stiamo pensando a due viaggi di quasi una settimana ciascuno nel nord di Karpathos, nel Dodecaneso: uno a <strong>fine maggio</strong>, uno <strong>tra luglio e agosto</strong>.</p>
 <p>Qui non trovi ancora le date, ed &egrave; voluto. Prima vengono le persone, poi le date. Per ora &egrave; un&rsquo;idea, e stiamo verificando chi ha voglia di venire e chi &egrave; libero.</p>
@@ -458,7 +504,7 @@ karpathos27_it = trip_head("2027-it.html", "2027", "Karpathos del nord", "Due vi
 <li><strong>Acqua:</strong> sui sentieri ce n&rsquo;&egrave; poca o niente. Porti con te quello che ti serve tra un paese e l&rsquo;altro.</li>
 <li><strong>Vento:</strong> il meltemi pu&ograve; fermare le barche per un giorno, quindi il programma resta flessibile.</li>
 <li><strong>Caldo:</strong> luglio e agosto sono caldi. Quei giorni si parte presto.</li>
-<li><strong>Partecipazione:</strong> come sempre, a tuo rischio, con un&rsquo;assicurazione che copra escursionismo, scrambling e arrampicata, soccorso in montagna compreso. Leggi <a href="join.html">Taking Part</a> prima di scriverci.</li>
+<li><strong>Partecipazione:</strong> come sempre, a tuo rischio, con un&rsquo;assicurazione che copra escursionismo, scrambling e arrampicata, soccorso in montagna compreso. Leggi la sezione <a href="join-it.html">Partecipare</a> prima di scriverci.</li>
 <li><strong>Costi:</strong> divisi in modo equo e trasparente. Saprai quanto costa, e cosa copre, prima di impegnarti.</li>
 </ul>
 </div>""") + section("""
@@ -482,7 +528,6 @@ karpathos27_it = trip_head("2027-it.html", "2027", "Karpathos del nord", "Due vi
 BERGEN_SUBJECT = "Bergen%202027"
 bergen27 = trip_head("2027.html", "2027", "Bergen", "A first solo look at the mountains and fjords around Bergen, around One Ocean Week.") + section("""
 <div class="prose">
-<p class="note"><a href="trip-bergen-2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
 <h2>A first solo look</h2>
 <p>In April I&rsquo;ll be in Bergen for <strong>One Ocean Week</strong> (17 to 23 April 2027), the city&rsquo;s week of conferences and events on a sustainable ocean. I&rsquo;ll stay for the conference, steal a few hours during the week, and add a few days before, after, or both to explore the mountains and fjords around the city.</p>
 <p>This one is a solo scouting trip, like my first visit to Karpathos in 2026. The aim is to go back in 2028 with Fab Riders, a couple of times, the way we&rsquo;re doing with Karpathos next year.</p>
@@ -502,7 +547,6 @@ bergen27 = trip_head("2027.html", "2027", "Bergen", "A first solo look at the mo
 
 bergen27_it = trip_head("2027-it.html", "2027", "Bergen", "Un primo sguardo in solitaria sulle montagne e i fiordi intorno a Bergen, durante la One Ocean Week.") + section("""
 <div class="prose">
-<p class="note"><a href="trip-bergen-2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
 <h2>Un primo sguardo in solitaria</h2>
 <p>Ad aprile sar&ograve; a Bergen per la <strong>One Ocean Week</strong> (dal 17 al 23 aprile 2027), la settimana di conferenze ed eventi della citt&agrave; dedicata a un oceano sostenibile. Seguir&ograve; la conferenza, mi ritaglier&ograve; qualche ora durante la settimana e aggiunger&ograve; qualche giorno prima, dopo o entrambi, per esplorare le montagne e i fiordi intorno alla citt&agrave;.</p>
 <p>Questo &egrave; un viaggio esplorativo in solitaria, come la mia prima volta a Karpathos nel 2026. L&rsquo;obiettivo &egrave; tornarci nel 2028 con i Fab Riders, un paio di volte, come faremo con Karpathos l&rsquo;anno prossimo.</p>
@@ -530,7 +574,6 @@ def trip_cards(items):
 
 plans27 = head("2027", "Where we&rsquo;re heading next year. Each trip has its own page. Dates come after people.") + section("""
 <div class="prose">
-<p class="note"><a href="2027-it.html" hreflang="it" lang="it">Leggi in italiano &rarr;</a></p>
 <h2>The Trips</h2>
 <p>Some trips are group trips, built by expression of interest and invitation only, so that everyone shares a similar ability, the same values and the same reason for going. Some are solo scouting trips, where I go first to see if a place is worth sharing. Tips and local contacts are always welcome.</p>
 </div>""" + trip_cards([
@@ -541,14 +584,13 @@ plans27 = head("2027", "Where we&rsquo;re heading next year. Each trip has its o
 
 plans27_it = head("2027", "Dove andiamo l&rsquo;anno prossimo. Ogni viaggio ha la sua pagina. Prima vengono le persone, poi le date.") + section("""
 <div class="prose">
-<p class="note"><a href="2027.html" hreflang="en" lang="en">Read in English &rarr;</a></p>
 <h2>I viaggi</h2>
 <p>Alcuni sono viaggi di gruppo, che nascono da manifestazioni di interesse e solo su invito, perch&eacute; tutti abbiano un livello simile, gli stessi valori e lo stesso motivo per partire. Altri sono viaggi esplorativi in solitaria, in cui vado prima io a vedere se un posto vale la pena di essere condiviso. Consigli e contatti locali sono sempre benvenuti.</p>
 </div>""" + trip_cards([
     ("Karpathos del nord, Grecia", "Gruppo &middot; Fine maggio e luglio-agosto", "Due viaggi di quasi una settimana da Diafani: le vecchie mulattiere del nord, l&rsquo;antica Vroukounda, Tristomo e Saria in barca, con notti fuori se il gruppo lo vuole. Su invito.", "trip-karpathos-2027-it.html", "Karpathos 2027"),
     ("Bergen, Norvegia", "Esplorativo in solitaria &middot; Aprile", "Un primo sguardo durante la One Ocean Week: falesie, sentieri di montagna e fiordi intorno alla citt&agrave;, in vista dei viaggi di gruppo del 2028. Conosci Bergen? Mandami un consiglio.", "trip-bergen-2027-it.html", "Bergen 2027"),
 ])) + section("""
-<div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questa pagina man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join.html#contact">Scrivici &rarr;</a></div>""")
+<div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questa pagina man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join-it.html#contact">Scrivici &rarr;</a></div>""")
 
 notfound = head("Off the trail", "This page doesn&rsquo;t exist, or it moved when the site was rebuilt.") + section(
     '<div class="btn-row"><a class="btn" href="index.html">Back to Home</a><a class="btn ghost" href="join.html">Join Us</a></div>')
@@ -560,20 +602,28 @@ PAGES = {
     "ski.html": ("Ski | Fab Rides", "Winter adventures in the Alps. From resort days to backcountry ski touring.", ski),
     "where-we-gather.html": ("Where We Gather | Fab Rides", "Car parks, crags, trail heads, mountain huts: the geography of Fab Rides, from Winchester to Valtellina.", gather),
     "2027.html": ("2027 | Fab Rides", "Fab Rides in 2027: the trips we are planning, each with its own page.", plans27),
-    "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
     "trip-karpathos-2027.html": ("North Karpathos 2027 | Fab Rides", "Two trips to the wild north of Karpathos in 2027, end of May and July to August. By expression of interest and invitation only.", karpathos27),
-    "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
     "trip-bergen-2027.html": ("Bergen 2027 | Fab Rides", "A solo scouting trip around Bergen during One Ocean Week, April 2027. Climbers, trail runners and cyclists: tips welcome.", bergen27),
-    "trip-bergen-2027-it.html": ("Bergen 2027 | Fab Rides", "Un viaggio esplorativo in solitaria intorno a Bergen durante la One Ocean Week, aprile 2027. Arrampicatori, trail runner e ciclisti: consigli benvenuti.", bergen27_it),
     "join.html": ("Join Us | Fab Rides", "No membership form. No subscription. Just show up and see if this feels like your kind of people.", join),
     "404.html": ("Page not found | Fab Rides", "Page not found.", notfound),
 }
 
 
 
-def place_page(p):
+PLACE_UI = {
+    "en": {"gather": "where-we-gather.html", "gather_label": "Where We Gather", "join": "join.html",
+           "come": "Come along", "come_text": "Sessions and trips are announced in the Signal group. Get in touch and we&rsquo;ll add you.",
+           "join_btn": "Join Us", "all": "All places"},
+    "it": {"gather": "where-we-gather-it.html", "gather_label": "Dove ci ritroviamo", "join": "join-it.html",
+           "come": "Vieni con noi", "come_text": "Uscite e viaggi vengono annunciati nel gruppo Signal. Scrivici e ti aggiungiamo.",
+           "join_btn": "Unisciti a noi", "all": "Tutti i posti"},
+}
+
+
+def place_page(p, lang="en"):
+    u = PLACE_UI[lang]
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["facts"])
-    body = (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="where-we-gather.html">Where We Gather</a></p>'
+    body = (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="{u["gather"]}">{u["gather_label"]}</a></p>'
             f'<h1>{p["name"]}</h1><p>{p["tagline"]}</p></div></div>')
     if p.get("draft"):
         qs = "".join(f"<li>{q}</li>" for q in p["draft"])
@@ -582,17 +632,39 @@ def place_page(p):
     body += section(f'<dl class="facts">{facts}</dl>')
     prose = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in paras) for h, paras in p["sections"])
     body += section(f'<div class="prose">{prose}</div>')
-    body += section('<div class="callout"><h3>Come along</h3><p>Sessions and trips are announced in the Signal group. '
-                    'Get in touch and we&rsquo;ll add you.</p><div class="btn-row"><a class="btn" href="join.html">Join Us &rarr;</a>'
-                    '<a class="btn ghost" href="where-we-gather.html">All places</a></div></div>')
+    body += section(f'<div class="callout"><h3>{u["come"]}</h3><p>{u["come_text"]}</p>'
+                    f'<div class="btn-row"><a class="btn" href="{u["join"]}">{u["join_btn"]} &rarr;</a>'
+                    f'<a class="btn ghost" href="{u["gather"]}">{u["all"]}</a></div></div>')
     return body
 
 
 for key, p in PLACES.items():
     PAGES[f"place-{key}.html"] = (f'{p["name"]} | Fab Rides', p["tagline"].replace("&rsquo;", "’"), place_page(p))
 
+# ---------------- Italian twins ----------------
+helpers_it = SimpleNamespace(
+    head=head, section=section, table=table, HERO=HERO, HERO_SRCSET=HERO_SRCSET, FFFN=FFFN, EMAIL=EMAIL,
+    places=lambda items: places(items, "it"),
+    winter_notice=lambda href: winter_notice(href, "it"),
+    rhythm_note=lambda: rhythm_note("it"),
+)
+PAGES_IT = pages_it.build(helpers_it)
+PAGES_IT.update({
+    "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
+    "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
+    "trip-bergen-2027-it.html": ("Bergen 2027 | Fab Rides", "Un viaggio esplorativo in solitaria intorno a Bergen durante la One Ocean Week, aprile 2027. Arrampicatori, trail runner e ciclisti: consigli benvenuti.", bergen27_it),
+})
+for key, p in PLACES_IT.items():
+    PAGES_IT[f"place-{key}-it.html"] = (f'{p["name"]} | Fab Rides', p["tagline"], place_page(p, "it"))
+
+# Every English page except 404 must have an Italian twin, and the other way round.
+missing = sorted({it_slug(s) for s in PAGES if s != "404.html"} ^ set(PAGES_IT))
+assert not missing, f"English and Italian pages out of step: {missing}"
+
 for slug, (title, desc, body) in PAGES.items():
     (OUT / slug).write_text(page(slug, title, desc, body), encoding="utf-8")
+for slug, (title, desc, body) in PAGES_IT.items():
+    (OUT / slug).write_text(page(slug, title, desc, body, "it"), encoding="utf-8")
 
 # Old WordPress URLs with trailing slash / feeds -> new pages (Cloudflare Pages _redirects syntax)
 (OUT / "_redirects").write_text("""/feed / 301
