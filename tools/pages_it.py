@@ -78,8 +78,8 @@ def build(h):
         ("Valtellina, Alpi", "Viaggi della comunit&agrave;", "La nostra base alpina. Oltre 50 percorsi, vero terreno di montagna. Viaggi della comunit&agrave; da Pasqua a ottobre, su manifestazione di interesse."),
     ]) + '<p class="note" data-gap>Abbiamo anche corso la Wines2Whales in Sudafrica e pedalato in Dolomiti. I Fab Riders guardano lontano.</p>') + section("""
 <div class="prose">
-<h2>In arrivo: il ciclocross</h2>
-<p>La prossima frontiera, e qualcosa che voglio esplorare con le mie figlie. Fango, ostacoli, smontate, risate. Abbastanza tecnico da essere interessante, abbastanza clemente da provarci. Restate sintonizzati.</p>
+<h2>In pausa: il ciclocross</h2>
+<p>Il ciclocross &egrave; qualcosa che voglio esplorare con le mie figlie: fango, ostacoli, smontate, risate. Per ora &egrave; in pausa, perch&eacute; non c&rsquo;&egrave; il tempo per farlo bene. Ci torneremo.</p>
 <h2 data-gap>Cosa portare</h2>
 <ul class="list">
 <li>Mountain bike in buone condizioni (front o full suspension)</li>
@@ -99,7 +99,7 @@ def build(h):
 <p>L&rsquo;arrampicata riduce tutto all&rsquo;essenziale. Tu, la roccia e il problema che hai davanti. Non puoi nascondere i tuoi punti deboli. Non ci sono scorciatoie. Solo un riscontro onesto su dove sei e su cosa devi lavorare.</p>
 <p>&Egrave; anche profondamente sociale. Fare sicura richiede fiducia. Scambiarsi i consigli crea legami. Festeggiare una via riuscita crea comunit&agrave;. Arrampichiamo insieme perch&eacute; ci rende migliori, come arrampicatori e come persone.</p>
 <h2 data-gap>Il percorso</h2>
-<p>Oggi arrampico 6c a vista e 7a+ lavorato, con il 7b a vista come obiettivo per il 2026 e l&rsquo;8a lavorato pi&ugrave; in l&agrave;. Sono Mountain Leader qualificato, sto lavorando per il brevetto di Rock Climbing Instructor e sto registrando giornate per diventare International Mountain Leader. I viaggi dell&rsquo;anno prossimo a Bergen e Karpathos, e giornate sulle Alpi come le ferrate e i bivacchi in Schiara di quest&rsquo;anno, fanno parte di quel registro. Lo condivido non come credenziale ma come contesto: anch&rsquo;io sono in cammino, e sei il benvenuto a unirti ovunque tu sia nel tuo.</p>
+<p>Quest&rsquo;anno ho fatto 7a a vista in palestra e ci sono andato vicino all&rsquo;aperto. Dopo una stagione di recupero, i miei obiettivi per il 2027 sono 7a+ a vista, 7b lavorato, ed E2-E3 in trad all&rsquo;aperto, possibilmente su vie di pi&ugrave; tiri. Sono Mountain Leader qualificato, sto lavorando per il brevetto di Rock Climbing Instructor e sto registrando giornate per diventare International Mountain Leader. I viaggi dell&rsquo;anno prossimo a Bergen e Karpathos, e giornate sulle Alpi come le ferrate e i bivacchi in Schiara di quest&rsquo;anno, fanno parte di quel registro. Lo condivido non come credenziale ma come contesto: anch&rsquo;io sono in cammino, e sei il benvenuto a unirti ovunque tu sia nel tuo.</p>
 <p>Che tu tocchi una presa di plastica per la prima volta o stia lavorando il tuo grado pi&ugrave; duro, qui c&rsquo;&egrave; spazio.</p>
 </div>""") + section("""
 <h2>Tipi di uscita</h2>
