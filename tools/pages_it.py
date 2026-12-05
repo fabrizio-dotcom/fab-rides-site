@@ -43,7 +43,7 @@ def build(h):
         ["<strong>Venerd&igrave; mattina</strong>", "Giro locale in MTB", "Habitu&eacute;, orari flessibili"],
         ["<strong>Sabato</strong>", "Uscita principale della comunit&agrave;: Surrey Hills, QECP, giornate fuori porta", "Aperta a tutti"],
         ["<strong>Domenica mattina</strong>", "Giri per famiglie, ritmo pi&ugrave; tranquillo, caff&egrave; dopo il giro", "Famiglie, chi ha iniziato da poco"],
-        ["<strong>Viaggi stagionali</strong>", "Valtellina (da Pasqua a ottobre), Dolomiti (da maggio a luglio), scialpinismo (febbraio, marzo e maggio nel 2027), e pi&ugrave; lontano", "Aperti a tutti"],
+        ["<strong>Viaggi stagionali</strong>", "Valtellina (da Pasqua a ottobre), Dolomiti (da maggio a luglio), scialpinismo (febbraio, marzo e maggio nel 2027), e pi&ugrave; lontano", "Su manifestazione di interesse"],
     ]) + """
 <p data-gap>Niente sistemi di prenotazione. Solo un invito a unirti a noi.</p>
 <p>Per ora Fab Rides opera sotto Fab Campaigns Ltd. Stiamo decidendo se restare cos&igrave; o dare a Fab Rides una struttura sua, e condivideremo qui la decisione.</p>
@@ -75,7 +75,7 @@ def build(h):
         ("Queen Elizabeth Country Park", "Base locale", "I nostri sentieri di casa. Flow trail, pump track, vere discese enduro. A 40 minuti da Winchester, la scelta fissa per il venerd&igrave; mattina e la domenica."),
         ("Surrey Hills", "Giornata fuori porta", "Singletrack tecnico, salite di gesso, il miglior mountain bike del sud-est inglese. Uscite fisse del sabato. Si parte insieme in macchina da Winchester."),
         ("Winchester", "Locale &middot; Infrasettimanale", "Giri di allenamento da St Catherine&rsquo;s Hill o dalla zona di Lainston House. Uscite brevi il venerd&igrave; o il marted&igrave;."),
-        ("Valtellina, Alpi", "Viaggi della comunit&agrave;", "La nostra base alpina. Oltre 50 percorsi, vero terreno di montagna. Viaggi della comunit&agrave; da Pasqua a ottobre. Aperti a tutti."),
+        ("Valtellina, Alpi", "Viaggi della comunit&agrave;", "La nostra base alpina. Oltre 50 percorsi, vero terreno di montagna. Viaggi della comunit&agrave; da Pasqua a ottobre, su manifestazione di interesse."),
     ]) + '<p class="note" data-gap>Abbiamo anche corso la Wines2Whales in Sudafrica e pedalato in Dolomiti. I Fab Riders guardano lontano.</p>') + section("""
 <div class="prose">
 <h2>In arrivo: il ciclocross</h2>
@@ -134,7 +134,7 @@ def build(h):
 </div>""") + section("""
 <h2>La nostra base in Valtellina</h2>
 <p class="prose">La nostra base alpina d&agrave; accesso a sci di livello mondiale senza la folla. Bormio, Livigno e la Valle dei Forni, tutti a portata di mano. E terreno da scialpinismo che non ha niente da invidiare al resto delle Alpi.</p>""" + places([
-        ("Bormio", "Pista + Scialpinismo", "Grande dislivello, ottima variet&agrave; di piste e vero fuoripista quando le condizioni lo permettono. La nostra base principale per i viaggi di gennaio."),
+        ("Bormio", "Pista + Scialpinismo", "Grande dislivello, ottima variet&agrave; di piste e vero fuoripista quando le condizioni lo permettono. La nostra base principale durante i viaggi invernali."),
         ("Livigno", "Pista", "Comprensorio in quota con neve affidabile. Adatto a sciatori intermedi e avanzati. Raggiungibile in giornata dalla Valtellina."),
         ("Valle dei Forni", "Scialpinismo", "Sopra Santa Caterina, la Valle dei Forni si apre su alcuni dei migliori itinerari di scialpinismo d&rsquo;Europa. &Egrave; questo che ci porta qui."),
         ("Scialpinismo fuoripista", "Guadagnarsi le curve", "Terreno da scialpinismo in tutta la Valtellina. Servono attrezzatura da scialpinismo e kit di autosoccorso in valanga. Gruppi pi&ugrave; piccoli, soddisfazioni pi&ugrave; grandi."),
@@ -196,7 +196,7 @@ def build(h):
         ["<strong>Venerd&igrave; mattina</strong>", "Giro locale in MTB", "QECP o Winchester", "Orari flessibili, habitu&eacute;"],
         ["<strong>Sabato</strong>", "Uscita principale o giornata in falesia", "Surrey Hills, Portland o in zona", "Aperta a tutti"],
         ["<strong>Domenica mattina</strong>", "Giro o corsa per famiglie", "QECP o Winchester", "Famiglie, chi ha iniziato da poco"],
-        ["<strong>Viaggi stagionali</strong>", "Alpi, Dolomiti, avventure internazionali", "Valtellina, Sudafrica e oltre", "Aperti a tutti"],
+        ["<strong>Viaggi stagionali</strong>", "Alpi, Dolomiti, avventure internazionali", "Valtellina, Sudafrica e oltre", "Su manifestazione di interesse"],
     ]) + '<p class="note" data-gap>Le uscite si confermano a met&agrave; settimana su <a href="https://signal.org">Signal</a>. Scrivici e ti aggiungiamo al gruppo.</p>') + section("""
 <div class="prose">
 <h2>Partecipare</h2>

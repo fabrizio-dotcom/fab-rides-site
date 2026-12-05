@@ -243,14 +243,15 @@ PLACES = {
                 "within a short drive.",
             ]),
             ("How we tour", [
-                "Small groups, early starts, and a plan that bends to the snow. January is for deep winter days; "
-                "April is for long spring tours on firm snow. For resort days we head to Pescegallo, Madesimo "
+                "Small groups, early starts, and a plan that bends to the snow. February is for deep winter days; "
+                "March is for longer tours, with a day on the rock at Lecco. For resort days we head to Pescegallo, Madesimo "
                 "or Chiesa in Valmalenco.",
                 "Touring with us is for confident intermediate ski tourers with their full kit. It isn&rsquo;t for beginners.",
             ]),
             ("Guides, and your own responsibility", [
                 "Want a guide? We&rsquo;ll put you in touch with qualified mountain guides: our first choice is Stefano Pizzagalli, "
-                "and we know the other good ones in the valley.",
+                "and we know the other good ones in the valley. When five or more of us go, or the objective needs it, "
+                "a local guide leads and we share the fee openly.",
                 "Or tour with us as part of an experienced group of friends. We aren&rsquo;t mountain guides, and our tours "
                 "aren&rsquo;t guided or instructed. You decide whether the tour, the snow and the terrain are right for you, "
                 "you can turn back at any point, and you are responsible for your own safety.",
@@ -318,11 +319,11 @@ PLACES = {
     },
     "bormio": {
         "name": "Bormio",
-        "tagline": "Big vertical, a historic town and our main resort base in January.",
+        "tagline": "Big vertical, a historic town and our main resort base.",
         "facts": [
             ("Where", "Upper Valtellina, Lombardy, on the edge of the Stelvio National Park"),
             ("What we do", "Resort skiing, off-piste when conditions allow, ski touring"),
-            ("When", "January trip"),
+            ("When", "Resort days on our winter trips"),
             ("Who it suits", "Confident on red runs, minimum"),
         ],
         "sections": [
@@ -331,7 +332,7 @@ PLACES = {
                 "downhill courses, and in 2026 Bormio hosted the men&rsquo;s alpine events and the first Olympic ski mountaineering races.",
             ]),
             ("How we use it", [
-                "Bormio is our main resort base in January. We ski as a group, stop for a proper mountain lunch, "
+                "Bormio is our main resort base on winter trips. We ski as a group, stop for a proper mountain lunch, "
                 "and split into smaller groups when the snow invites it.",
                 "When the legs ask for it, we finish in hot water: the Bagni Vecchi, the Bagni Nuovi, or a natural hot spring "
                 "hidden in a nearby valley that we only share on the trip.",

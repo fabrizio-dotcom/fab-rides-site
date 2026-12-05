@@ -227,7 +227,7 @@ home = f"""
     ["<strong>Friday mornings</strong>", "Local MTB loop", "Regulars, flexible schedules"],
     ["<strong>Saturdays</strong>", "Main community ride: Surrey Hills, QECP, destination days", "Open to all"],
     ["<strong>Sunday mornings</strong>", "Family-friendly rides, gentler pace, post-ride coffee", "Families, newer riders"],
-    ["<strong>Seasonal trips</strong>", "Valtellina (Easter to October), Dolomites (May to July), ski touring (February, March and May in 2027), further afield", "Open to all"],
+    ["<strong>Seasonal trips</strong>", "Valtellina (Easter to October), Dolomites (May to July), ski touring (February, March and May in 2027), further afield", "By expression of interest"],
 ]) + """
 <p data-gap>No booking systems. Just an invitation to join.</p>
 <p>For now, Fab Rides runs under Fab Campaigns Ltd. We&rsquo;re deciding whether to keep it that way or give Fab Rides a structure of its own, and we&rsquo;ll share the decision here.</p>
@@ -259,7 +259,7 @@ ride = head("Ride", "Social mountain biking. No egos. No drop rides. Just good t
     ("Queen Elizabeth Country Park", "Local anchor", "Our home trails. Flow tracks, pump track, proper enduro descents. 40 minutes from Winchester, the go-to for Friday mornings and Sunday rides."),
     ("Surrey Hills", "Destination day", "Technical singletrack, chalky climbs, best riding in the South East. Regular Saturday destination days. Carpools from Winchester."),
     ("Winchester", "Local &middot; Weekday", "Training loops from St Catherine&rsquo;s Hill or the Lainston House area. Quick Friday or Tuesday sessions."),
-    ("Valtellina, Alps", "Community trips", "Our Alpine base. 50+ routes, proper mountain terrain. Community trips from Easter to October. Open to all."),
+    ("Valtellina, Alps", "Community trips", "Our Alpine base. 50+ routes, proper mountain terrain. Community trips from Easter to October, by expression of interest."),
 ]) + '<p class="note" data-gap>We&rsquo;ve also raced Wines2Whales in South Africa and ridden the Dolomites. Fab Riders have a broad horizon.</p>') + section("""
 <div class="prose">
 <h2>What&rsquo;s Coming: Cyclocross</h2>
@@ -318,7 +318,7 @@ ski = head("Ski", "Winter adventures in the Alps. From resort days to backcountr
 </div>""") + section("""
 <h2>Our Valtellina Base</h2>
 <p class="prose">Our Alpine base gives access to world-class skiing without the crowds. Bormio, Livigno and the Valle dei Forni, all within reach. Plus ski touring terrain that rivals anywhere in the Alps.</p>""" + places([
-    ("Bormio", "Resort + Touring", "Long vertical drop, great piste variety, and serious off-piste when conditions are right. Our main resort base for January trips."),
+    ("Bormio", "Resort + Touring", "Long vertical drop, great piste variety, and serious off-piste when conditions are right. Our main resort base on winter trips."),
     ("Livigno", "Resort", "High altitude resort with reliable snow. Good for intermediate and advanced skiers. Accessible from Valtellina for a day trip."),
     ("Valle dei Forni", "Ski touring", "Above Santa Caterina, the Valle dei Forni opens onto some of the best ski touring routes in Europe. That&rsquo;s what brings us here."),
     ("Backcountry Touring", "Earn your turns", "Alpine touring terrain across the Valtellina valley. Requires touring setup and avalanche safety gear. Smaller groups, bigger rewards."),
@@ -381,7 +381,7 @@ join = head("Join the Community", "No membership form. No subscription. No perfo
     ["<strong>Friday AM</strong>", "Local MTB loop", "QECP or Winchester", "Flexible schedules, regulars"],
     ["<strong>Saturday</strong>", "Main community ride or crag day", "Surrey Hills, Portland, or local", "Open to all"],
     ["<strong>Sunday AM</strong>", "Family-friendly ride or run", "QECP or Winchester local", "Families, newer riders"],
-    ["<strong>Seasonal trips</strong>", "Alps, Dolomites, international adventures", "Valtellina, South Africa, beyond", "Open to all"],
+    ["<strong>Seasonal trips</strong>", "Alps, Dolomites, international adventures", "Valtellina, South Africa, beyond", "By expression of interest"],
 ]) + '<p class="note" data-gap>Sessions confirmed mid-week via <a href="https://signal.org">Signal</a>. Get in touch and we&rsquo;ll add you to the group.</p>') + section("""
 <div class="prose">
 <h2>Taking Part</h2>
@@ -461,7 +461,7 @@ karpathos27 = trip_head("2027.html", "2027", "North Karpathos", "Two trips of al
 <li><strong>Wind:</strong> the meltemi can stop the boats for a day, so the plan stays flexible.</li>
 <li><strong>Heat:</strong> July and August are hot. Those days start early.</li>
 <li><strong>Taking part:</strong> as always, at your own risk, with insurance that covers hiking, scrambling and climbing, mountain rescue included. Read <a href="join.html">Taking Part</a> before you write.</li>
-<li><strong>Costs:</strong> shared fairly and openly. You&rsquo;ll know what it costs, and what that covers, before you commit.</li>
+<li><strong>Costs:</strong> shared fairly and openly, plus the trip&rsquo;s Field Guide. You&rsquo;ll know what it costs, and what that covers, before you commit. <a href="how-it-works.html">Who leads and who pays &rarr;</a></li>
 </ul>
 </div>""") + section("""
 <div class="prose">
@@ -520,7 +520,7 @@ karpathos27_it = trip_head("2027-it.html", "2027", "Karpathos del nord", "Due vi
 <li><strong>Vento:</strong> il meltemi pu&ograve; fermare le barche per un giorno, quindi il programma resta flessibile.</li>
 <li><strong>Caldo:</strong> luglio e agosto sono caldi. Quei giorni si parte presto.</li>
 <li><strong>Partecipazione:</strong> come sempre, a tuo rischio, con un&rsquo;assicurazione che copra escursionismo, scrambling e arrampicata, soccorso in montagna compreso. Leggi la sezione <a href="join-it.html">Partecipare</a> prima di scriverci.</li>
-<li><strong>Costi:</strong> divisi in modo equo e trasparente. Saprai quanto costa, e cosa copre, prima di impegnarti.</li>
+<li><strong>Costi:</strong> divisi in modo equo e trasparente, pi&ugrave; la Field Guide del viaggio. Saprai quanto costa, e cosa copre, prima di impegnarti. <a href="how-it-works-it.html">Chi guida e chi paga &rarr;</a></li>
 </ul>
 </div>""") + section("""
 <div class="prose">

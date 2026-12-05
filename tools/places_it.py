@@ -228,14 +228,15 @@ PLACES_IT = {
                 "a poca distanza in auto.",
             ]),
             ("Come facciamo scialpinismo", [
-                "Gruppi piccoli, partenze presto e un programma che si piega alla neve. Gennaio &egrave; per le giornate di pieno inverno; "
-                "aprile per le lunghe gite primaverili su neve trasformata. Per le giornate in pista andiamo a Pescegallo, Madesimo "
+                "Gruppi piccoli, partenze presto e un programma che si piega alla neve. Febbraio &egrave; per le giornate di pieno inverno; "
+                "marzo per gite pi&ugrave; lunghe, con una giornata in parete a Lecco. Per le giornate in pista andiamo a Pescegallo, Madesimo "
                 "o Chiesa in Valmalenco.",
                 "Lo scialpinismo con noi &egrave; per scialpinisti di livello intermedio sicuri, con la loro attrezzatura completa. Non &egrave; per principianti.",
             ]),
             ("Guide, e la tua responsabilit&agrave;", [
                 "Vuoi una guida? Ti mettiamo in contatto con guide alpine qualificate: la nostra prima scelta &egrave; Stefano Pizzagalli, "
-                "e conosciamo le altre brave della valle.",
+                "e conosciamo le altre brave della valle. Quando andiamo in cinque o pi&ugrave;, o l&rsquo;obiettivo lo richiede, "
+                "guida una guida locale e la tariffa la dividiamo in modo trasparente.",
                 "Oppure vieni con noi come parte di un gruppo di amici esperti. Non siamo guide alpine, e le nostre gite "
                 "non sono accompagnate n&eacute; insegnate. Decidi tu se la gita, la neve e il terreno fanno per te, "
                 "puoi tornare indietro in qualsiasi momento, e sei responsabile della tua sicurezza.",
@@ -300,11 +301,11 @@ PLACES_IT = {
     },
     "bormio": {
         "name": "Bormio",
-        "tagline": "Grande dislivello, un borgo storico e la nostra base principale sulle piste a gennaio.",
+        "tagline": "Grande dislivello, un borgo storico e la nostra base principale sulle piste.",
         "facts": [
             ("Dove", "Alta Valtellina, Lombardia, ai margini del Parco Nazionale dello Stelvio"),
             ("Cosa facciamo", "Sci in pista, fuoripista quando le condizioni lo permettono, scialpinismo"),
-            ("Quando", "Viaggio di gennaio"),
+            ("Quando", "Giornate in pista durante i viaggi invernali"),
             ("Per chi", "Almeno sicuri sulle piste rosse"),
         ],
         "sections": [
@@ -313,7 +314,7 @@ PLACES_IT = {
                 "discese del circo bianco, e nel 2026 Bormio ha ospitato le gare maschili di sci alpino e le prime gare olimpiche di scialpinismo.",
             ]),
             ("Come lo viviamo", [
-                "Bormio &egrave; la nostra base principale sulle piste a gennaio. Sciamo in gruppo, ci fermiamo per un vero pranzo in quota, "
+                "Bormio &egrave; la nostra base principale sulle piste durante i viaggi invernali. Sciamo in gruppo, ci fermiamo per un vero pranzo in quota, "
                 "e ci dividiamo in gruppi pi&ugrave; piccoli quando la neve invita.",
                 "Quando le gambe lo chiedono, finiamo in acqua calda: i Bagni Vecchi, i Bagni Nuovi, o una sorgente termale naturale "
                 "nascosta in una valle vicina che riveliamo solo durante il viaggio.",
