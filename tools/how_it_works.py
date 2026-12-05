@@ -28,17 +28,17 @@ def build(h):
         ])) + section("<h2>Four Ways We Go Out</h2>"
         + group("Free", "Most of what we do costs nothing.", [
             card("We go as friends", "Local rides and sessions", "Friday MTB loop, evenings at Parthian", "nothing, apart from your own wall entry.", P),
-            card("Two partners", "Fab and one partner", "A climbing weekend in Lecco", "your own costs.", P),
+            card("Two partners", "Fab and one partner", "A climbing weekend in Lecco, Portland or Swanage", "your own costs.", P),
             card("Fab alone", "Solo scouting", "Bergen, April 2027", "nothing. Fab pays his own way.", P),
         ])
         + group("Fab leads", "Inside Fab&rsquo;s own qualifications, in the UK.", [
             card("Mountain Leader", "Walking days and journeys", "Day walks and multi-day journeys, camping where it&rsquo;s legal", "from &pound;200 a day for the group, up to six, plus shared costs. The day rate covers the planning.", P),
             card("Level 2 MTB Leader", "Bike days further from home", "Day or weekend rides beyond our local loops", "shared costs, the planning fee, and &pound;5 a day each for the trail builders.", P),
         ])
-        + group("We go as peers, with a Field Guide", "Nobody is paid to lead. Fab plans the trip and writes it up, and each of us buys the guide.", [
+        + group("We go as peers, with a Field Guide", "Nobody is paid to lead. Fab plans each trip and writes it up in a Field Guide. Each of us buys it, for every trip.", [
             card("Two to four of us", "Ski touring, climbing and via ferrata abroad", "Valgerola, Valle dei Forni, Lecco, Schiara. Fab decides with you before the trip, by the objective and the group&rsquo;s experience", f"shared costs and {FG}.", P),
             card("Fab and one partner", "Mountain trad in Snowdonia", "Agrippa on Craig yr Ysfa. Anyone else climbs with a hired instructor", f"your own costs and {FG}; the instructor&rsquo;s fee is shared by those who climb with them.", P),
-            card("Fab hosts", "Walking trips abroad", "North Karpathos. An International Mountain Leader joins when the trip needs one", f"shared costs and {FG}, plus the leader&rsquo;s fee when one joins.", P),
+            card("Fab hosts", "Walking trips abroad", "North Karpathos. An International Mountain Leader joins if and when the trip needs one", f"shared costs and {FG}, plus the leader&rsquo;s fee if and when one joins.", P),
         ])
         + group("A guide leads", "When the objective is beyond what we can do as peers, and always when five or more of us go onto technical terrain abroad.", [
             card("Local guida alpina, Fab assists", "Ski touring, climbing and via ferrata abroad", "A bigger weekend in the Alps, or a harder objective", "the guide&rsquo;s fee shared across the group, shared costs, the planning fee and &pound;5 a day each for the local mountain rescue.", P),
@@ -47,7 +47,7 @@ def build(h):
             ("Travel and stay", "Transfers and accommodation, at cost."),
             ("Guide or leader", "Their full rate, split across the group."),
             ("Planning fee", "10%, only when a professional leads or on UK bike days Fab leads. It pays for planning, never for guiding."),
-            ("Field Guide", "On peer trips: a PDF with the route, timings, maps, logistics, where to sleep and the bad-weather options. Everyone coming buys a copy. Anyone else can too, and it doesn&rsquo;t book a place."),
+            ("Field Guide", "On peer trips: a PDF written for that trip, with the route, timings, maps, logistics, where to sleep and the bad-weather options. Each trip has its own, because the days, the conditions and the plan change every time, so everyone coming buys it for every trip, even to a place we&rsquo;ve been before. Anyone else can buy it too, and it doesn&rsquo;t book a place. It&rsquo;s how the planning is paid for."),
             ("Donation", "&pound;5 per person per day: the Soccorso Alpino in Italy, a mountain rescue team at home, or the trail builders on bike days."),
         ])) + section("""
 <div class="prose">
@@ -76,17 +76,17 @@ def build(h):
         ])) + section("<h2>Quattro modi di uscire</h2>"
         + group("Gratis", "Quasi tutto quello che facciamo non costa niente.", [
             card("Usciamo da amici", "Uscite e sessioni vicino a casa", "Giro in MTB del venerdì, serate al Parthian", "niente, a parte il tuo ingresso in palestra.", P),
-            card("Due compagni", "Fab e un compagno", "Un weekend di arrampicata a Lecco", "i tuoi costi.", P),
+            card("Due compagni", "Fab e un compagno", "Un weekend di arrampicata a Lecco, Portland o Swanage", "i tuoi costi.", P),
             card("Fab da solo", "Esplorazione in solitaria", "Bergen, aprile 2027", "niente. Fab paga per sé.", P),
         ])
         + group("Guida Fab", "Dentro le qualifiche di Fab, nel Regno Unito.", [
             card("Mountain Leader", "Giornate e traversate a piedi", "Giornate di cammino e traversate di più giorni, in tenda dove è permesso", "da £200 al giorno per il gruppo, fino a sei persone, più i costi condivisi. La tariffa copre l’organizzazione.", P),
             card("MTB Leader Level 2", "Bici lontano da casa", "Giornate o weekend oltre i nostri giri abituali", "costi condivisi, il 10% per l’organizzazione, e £5 a testa al giorno per chi costruisce i sentieri.", P),
         ])
-        + group("Andiamo da compagni, con una Field Guide", "Nessuno è pagato per guidare. Fab organizza il viaggio e lo mette per iscritto, e ognuno compra la guida.", [
+        + group("Andiamo da compagni, con una Field Guide", "Nessuno è pagato per guidare. Fab organizza ogni viaggio e lo mette per iscritto in una Field Guide. Ognuno la compra, per ogni viaggio.", [
             card("Da due a quattro", "Scialpinismo, arrampicata e vie ferrate all’estero", "Valgerola, Valle dei Forni, Lecco, Schiara. Fab decide con voi prima del viaggio, in base all’obiettivo e all’esperienza del gruppo", f"costi condivisi e {FG}.", P),
             card("Fab e un compagno", "Trad di montagna a Snowdonia", "Agrippa sul Craig yr Ysfa. Chi altro viene arrampica con un istruttore ingaggiato", f"i tuoi costi e {FG}; la tariffa dell’istruttore la dividono quelli che arrampicano con lui.", P),
-            card("Fab organizza", "Viaggi a piedi all’estero", "Karpathos del nord. Un International Mountain Leader si unisce quando il viaggio lo richiede", f"costi condivisi e {FG}, più la tariffa del leader quando c’è.", P),
+            card("Fab organizza", "Viaggi a piedi all’estero", "Karpathos del nord. Un International Mountain Leader si unisce se e quando il viaggio lo richiede", f"costi condivisi e {FG}, più la tariffa del leader se e quando si unisce.", P),
         ])
         + group("Guida una guida", "Quando l’obiettivo va oltre quello che possiamo fare da compagni, e sempre quando andiamo in cinque o più su terreno tecnico all’estero.", [
             card("Guida alpina locale, Fab assiste", "Scialpinismo, arrampicata e vie ferrate all’estero", "Un weekend più grande sulle Alpi, o un obiettivo più impegnativo", "la tariffa della guida divisa nel gruppo, costi condivisi, il 10% per l’organizzazione e £5 a testa al giorno per il Soccorso Alpino locale.", P),
@@ -95,7 +95,7 @@ def build(h):
             ("Viaggio e alloggio", "Trasferimenti e alloggio, a prezzo di costo."),
             ("Guida o leader", "La tariffa piena, divisa nel gruppo."),
             ("Organizzazione", "10%, solo quando guida un professionista o nelle giornate in bici che Fab guida nel Regno Unito. Paga l’organizzazione, mai l’accompagnamento."),
-            ("Field Guide", "Nei viaggi da compagni: un PDF con percorso, tempi, mappe, logistica, dove dormire e le alternative se il tempo cambia. Ognuno di chi viene compra la sua copia. Chiunque altro può comprarla, e non prenota un posto."),
+            ("Field Guide", "Nei viaggi da compagni: un PDF scritto per quel viaggio, con percorso, tempi, mappe, logistica, dove dormire e le alternative se il tempo cambia. Ogni viaggio ha la sua, perché giornate, condizioni e programma cambiano ogni volta: chi viene la compra per ogni viaggio, anche in un posto dove siamo già stati. Chiunque altro può comprarla, e non prenota un posto. È così che si paga l’organizzazione."),
             ("Donazione", "£5 a persona al giorno: il Soccorso Alpino in Italia, una squadra di mountain rescue nel Regno Unito, o chi costruisce i sentieri nelle giornate in bici."),
         ])) + section("""
 <div class="prose">
