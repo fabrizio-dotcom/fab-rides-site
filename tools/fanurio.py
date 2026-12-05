@@ -24,10 +24,12 @@ def build(h):
     en_body = head("Fanourios, the Saint of Things Found",
                    "A secular reading of an Orthodox saint, and why Fab Rides keeps him close.") \
         + section(f"""<div class="notice">
-<p class="eyebrow">How this page was written</p>
-<h2>A first version, open to your help</h2>
-<p>This piece started as a conversation with an AI assistant, Claude. I asked it to read Agios Fanourios, San Fanurio in Italian, the way an atheist philosopher might, and to tell me whether this Orthodox saint could stand as an icon for Fab Rides.</p>
-<p>I&rsquo;m neither a theologian nor a philosopher. The question, the places and the mountain days are mine. The history and most of the philosophical references came out of that conversation, and I checked what I could against the sources listed at the end.</p>
+<p class="eyebrow">How this page came about</p>
+<h2>Found on Karpathos</h2>
+<p>I found Fanourios on Karpathos, where I had gone on my own. A friend introduced him to me and touched a very intimate chord. Another friend reminded me of him, and that set this piece going.</p>
+<p>On that island, through long days in the heat and a channel I couldn&rsquo;t swim, I found something of myself I had been missing for a long time. Fanourios is the saint of things found. I&rsquo;m going back, and what I found is meant to be shared, the way a Fanouropita is shared.</p>
+<p>Maybe you&rsquo;ve lost something too: a pace, a place, a version of yourself you haven&rsquo;t seen in years. Read this as an invitation to go and look. Go alone if you need to, then come back and tell us what you found.</p>
+<p>I wrote it with the help of an AI assistant, Claude. I brought the question, the places, the mountain days and the story of how I met him. The history and most of the philosophical references came out of that conversation, and I checked what I could against the sources listed at the end. I&rsquo;m neither a theologian nor a philosopher.</p>
 <p>So treat it as a first version. If you know Fanourios, the Fanouropita or the thinkers quoted here better than I do, or you spot a mistake, write to me. I&rsquo;ll correct the page, add what you share and credit you if you&rsquo;d like. <em>Fabrizio</em></p>
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={subject}">Send feedback &rarr;</a></div>
 </div>""") \
@@ -77,7 +79,7 @@ def build(h):
                 "<li><strong>Nobody stays lost.</strong> Exploring alone works only if there is somewhere we meet again: the junction where we wait, the hut, the car park.</li>"
                 "<li><strong>What you find, you share.</strong> A place found alone, a new line, a thought that ripened on a climb: they come back to the group like a slice of cake, including for those who weren&rsquo;t there that day.</li>"
                 "</ol>",
-                "There&rsquo;s a geographical coincidence too. The cult of Fanourios began on Rhodes, in the Dodecanese, and spread to Crete and the rest of Greece. <a href=\"trip-karpathos-2027.html\">Karpathos</a>, where we&rsquo;re heading in 2027, is its neighbouring island.",
+                "There&rsquo;s a geography to this too. The cult of Fanourios began on Rhodes, in the Dodecanese, and spread to Crete and the rest of Greece. I met him on Karpathos, the neighbouring island, and <a href=\"trip-karpathos-2027.html\">Karpathos</a> is where we&rsquo;re heading in 2027.",
             ]),
             ("Objections", [
                 "A secular icon taken from a living faith carries two risks: offending believers, and sliding into postcard folklore. Both deserve naming.",
@@ -111,9 +113,11 @@ def build(h):
                    "Una lettura laica di un santo ortodosso, e perch&eacute; Fab Rides lo tiene vicino.") \
         + section(f"""<div class="notice">
 <p class="eyebrow">Come &egrave; nata questa pagina</p>
-<h2>Una prima versione, aperta al vostro aiuto</h2>
-<p>Questo testo &egrave; nato da una conversazione con un assistente AI, Claude. Gli ho chiesto di leggere San Fanurio, Agios Fanourios in greco, come potrebbe farlo un filosofo ateo, e di dirmi se questo santo ortodosso poteva diventare un&rsquo;icona di riferimento per Fab Rides.</p>
-<p>Non sono un teologo n&eacute; un filosofo. La domanda, i luoghi e le giornate in montagna sono miei. La storia e la maggior parte dei riferimenti filosofici sono venuti da quella conversazione, e ho verificato quello che potevo sulle fonti elencate in fondo.</p>
+<h2>Ritrovato a Karpathos</h2>
+<p>Ho trovato Fanurio a Karpathos, dove ero andato da solo. Un&rsquo;amica me lo ha fatto conoscere e ha toccato una corda molto intima. Un&rsquo;altra amica me lo ha ricordato, ed &egrave; da l&igrave; che &egrave; partito questo testo.</p>
+<p>Su quell&rsquo;isola, tra lunghe giornate nel caldo e un canale che non sono riuscito ad attraversare a nuoto, ho ritrovato una parte di me che mi mancava da tanto tempo. Fanurio &egrave; il santo di ci&ograve; che si ritrova. Ci torno, e ci&ograve; che ho trovato va condiviso, come si condivide una Fanouropita.</p>
+<p>Forse anche voi avete perso qualcosa: un ritmo, un luogo, una versione di voi che non vedete da anni. Leggete queste righe come un invito ad andare a cercarla. Da soli, se serve, e poi tornate a raccontarci cosa avete trovato.</p>
+<p>L&rsquo;ho scritta con l&rsquo;aiuto di un assistente AI, Claude. Io ho portato la domanda, i luoghi, le giornate in montagna e la storia di come l&rsquo;ho incontrato. La storia del santo e la maggior parte dei riferimenti filosofici sono venuti da quella conversazione, e ho verificato quello che potevo sulle fonti elencate in fondo. Non sono un teologo n&eacute; un filosofo.</p>
 <p>Prendetela quindi come una prima versione. Se conoscete Fanurio, la Fanouropita o gli autori citati meglio di me, o se trovate un errore, scrivetemi. Corregger&ograve; la pagina, aggiunger&ograve; quello che condividete e vi citer&ograve;, se vi fa piacere. <em>Fabrizio</em></p>
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={subject}">Mandami un commento &rarr;</a></div>
 </div>""") \
@@ -163,7 +167,7 @@ def build(h):
                 "<li><strong>Nessuno resta smarrito.</strong> L&rsquo;esplorazione individuale funziona solo se c&rsquo;&egrave; un punto in cui ci si ritrova: il bivio dove si aspetta, il rifugio, il parcheggio.</li>"
                 "<li><strong>Ci&ograve; che trovi, lo condividi.</strong> Un posto scoperto da soli, una linea nuova, un pensiero maturato in salita: tornano al gruppo come una fetta di torta, anche per chi quel giorno non c&rsquo;era.</li>"
                 "</ol>",
-                "C&rsquo;&egrave; anche una coincidenza geografica. Il culto di Fanurio nasce a Rodi, nel Dodecaneso, e da l&igrave; passa a Creta e al resto della Grecia. <a href=\"trip-karpathos-2027-it.html\">Karpathos</a>, dove andremo nel 2027, &egrave; l&rsquo;isola vicina.",
+                "C&rsquo;&egrave; anche una geografia in tutto questo. Il culto di Fanurio nasce a Rodi, nel Dodecaneso, e da l&igrave; passa a Creta e al resto della Grecia. Io l&rsquo;ho incontrato a Karpathos, l&rsquo;isola vicina, ed &egrave; a <a href=\"trip-karpathos-2027-it.html\">Karpathos</a> che andremo nel 2027.",
             ]),
             ("Obiezioni", [
                 "Un&rsquo;icona laica presa da una fede viva corre due rischi: offendere chi crede e scivolare nel folklore da cartolina. Vanno nominati entrambi.",
