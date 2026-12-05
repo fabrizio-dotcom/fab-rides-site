@@ -32,7 +32,7 @@ def build(h):
             card("Fab alone", "Solo scouting", "Bergen, April 2027", "nothing. Fab pays his own way.", P),
         ])
         + group("Fab leads", "Inside Fab&rsquo;s own qualifications, in the UK.", [
-            card("Mountain Leader", "Walking days and journeys", "Day walks and multi-day journeys, camping where it&rsquo;s legal", "from &pound;200 a day for the group, up to six, plus shared costs. The day rate covers the planning.", P),
+            card("Mountain Leader", "Walking days and journeys", "North Snowdonia, the Brecon Beacons, the Cairngorms and the Lake District: day walks and multi-day journeys, camping where it&rsquo;s legal", "from &pound;200 a day for the group, up to six, plus shared costs. The day rate covers the planning.", P),
             card("Level 2 MTB Leader", "Bike days further from home", "Day or weekend rides beyond our local loops", "shared costs, the planning fee, and &pound;5 a day each for the trail builders.", P),
         ])
         + group("We go as peers, with a Field Guide", "Nobody is paid to lead. Fab plans each trip and writes it up in a Field Guide. Each of us buys it, for every trip.", [
@@ -80,7 +80,7 @@ def build(h):
             card("Fab da solo", "Esplorazione in solitaria", "Bergen, aprile 2027", "niente. Fab paga per sé.", P),
         ])
         + group("Guida Fab", "Dentro le qualifiche di Fab, nel Regno Unito.", [
-            card("Mountain Leader", "Giornate e traversate a piedi", "Giornate di cammino e traversate di più giorni, in tenda dove è permesso", "da £200 al giorno per il gruppo, fino a sei persone, più i costi condivisi. La tariffa copre l’organizzazione.", P),
+            card("Mountain Leader", "Giornate e traversate a piedi", "Nord di Snowdonia, Brecon Beacons, Cairngorms e Lake District: giornate di cammino e traversate di più giorni, in tenda dove è permesso", "da £200 al giorno per il gruppo, fino a sei persone, più i costi condivisi. La tariffa copre l’organizzazione.", P),
             card("MTB Leader Level 2", "Bici lontano da casa", "Giornate o weekend oltre i nostri giri abituali", "costi condivisi, il 10% per l’organizzazione, e £5 a testa al giorno per chi costruisce i sentieri.", P),
         ])
         + group("Andiamo da compagni, con una Field Guide", "Nessuno è pagato per guidare. Fab organizza ogni viaggio e lo mette per iscritto in una Field Guide. Ognuno la compra, per ogni viaggio.", [

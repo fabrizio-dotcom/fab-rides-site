@@ -221,7 +221,7 @@ home = f"""
   <div class="card"><h3>Ride</h3><p>Mountain biking across Hampshire, Surrey Hills, and the Dolomites. Social first, performance second.</p><a class="more" href="ride.html">Explore &rarr;</a></div>
   <div class="card"><h3>Climb</h3><p>Indoor walls and outdoor crags from Swanage to the Alps. All abilities, no ego.</p><a class="more" href="climb.html">Explore &rarr;</a></div>
   <div class="card"><h3>Ski</h3><p>Winter adventures in Valtellina and the wider Alps. Groomers, touring, fresh lines.</p><a class="more" href="ski.html">Explore &rarr;</a></div>
-  <div class="card"><h3>Walk, Hike, Run</h3><p>Mountain days on foot: day walks and multi-day journeys with Fab as Mountain Leader, trail runs, and a week on the paths of North Karpathos.</p><a class="more" href="trip-karpathos-2027.html">Explore &rarr;</a></div>
+  <div class="card"><h3>Walk, Hike, Run</h3><p>Mountain days on foot with Fab as Mountain Leader in North Snowdonia, the Brecon Beacons, the Cairngorms and the Lake District. Summer walks in Valtellina, trail runs, and a week on the paths of North Karpathos.</p><a class="more" href="2027.html#walking">Explore &rarr;</a></div>
 </div>""") + section("<h2>Our Rhythm</h2>" + rhythm_note() + table(["When", "What", "Who"], [
     ["<strong>Mon, Wed, Fri evenings</strong>", "Indoor climbing at Parthian Southampton", "All levels"],
     ["<strong>Friday mornings</strong>", "Local MTB loop", "Regulars, flexible schedules"],
@@ -587,11 +587,11 @@ PROGRAMME_27 = [
     ("March", "Marzo", "trip-skis-and-rock-2027", "Skis and Rock: Bergamasque Alps or Spluga, and Lecco", "Sci e roccia: Orobie bergamasche o Spluga, e Lecco", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo", "Peers, or a local guide when needed; always with five or more", "Da compagni, o una guida locale quando serve; sempre in cinque o pi&ugrave;"),
     ("April", "Aprile", "trip-bergen-2027", "Bergen, Norway", "Bergen, Norvegia", "Mountains and fjords around One Ocean Week", "Montagne e fiordi durante la One Ocean Week", "Solo scouting", "Esplorativo in solitaria", "Fab, solo", "Fab, da solo"),
     ("May", "Maggio", "trip-forni-2027", "Valle dei Forni", "Valle dei Forni", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo", "Peers, or a local guide when needed; always with five or more", "Da compagni, o una guida locale quando serve; sempre in cinque o pi&ugrave;"),
-    ("End of May", "Fine maggio", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito", "Fab hosts; an International Mountain Leader when needed", "Fab organizza; un International Mountain Leader quando serve"),
+    ("End of May", "Fine maggio", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito", "Fab hosts; an International Mountain Leader if and when needed", "Fab organizza; un International Mountain Leader se e quando serve"),
     ("June", "Giugno", "trip-sicily-2027", "Sicily", "Sicilia", "Sport climbing", "Arrampicata sportiva", "Group long weekend", "Weekend lungo di gruppo", "Peers, or a local guide when needed; always with five or more", "Da compagni, o una guida locale quando serve; sempre in cinque o pi&ugrave;"),
     ("June, maybe September", "Giugno, forse settembre", "trip-snowdonia-2027", "Snowdonia: Craig yr Ysfa", "Snowdonia: Craig yr Ysfa", "Mountain trad", "Trad di montagna", "Group long weekend", "Weekend lungo di gruppo", "Fab, with one partner; an instructor for anyone else", "Fab, con un compagno; un istruttore per gli altri"),
     ("July", "Luglio", "trip-schiara-2027", "Schiara, Dolomiti Bellunesi", "Schiara, Dolomiti Bellunesi", "Via ferrata, nights out", "Vie ferrate, notti fuori", "Group long weekend", "Weekend lungo di gruppo", "Peers, or a local guide when needed; always with five or more", "Da compagni, o una guida locale quando serve; sempre in cinque o pi&ugrave;"),
-    ("July to August", "Luglio-agosto", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito", "Fab hosts; an International Mountain Leader when needed", "Fab organizza; un International Mountain Leader quando serve"),
+    ("July to August", "Luglio-agosto", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito", "Fab hosts; an International Mountain Leader if and when needed", "Fab organizza; un International Mountain Leader se e quando serve"),
 ]
 
 
@@ -608,6 +608,17 @@ plans27 = head("2027", "The Fab Rides programme for next year. Months for now; d
 <h2>The Programme</h2>
 <p>Long weekends in the mountains of Italy and the UK, two longer trips to North Karpathos, and a solo scouting trip to Bergen. Each trip has its own page: open it and tell us you&rsquo;re interested.</p>
 </div>""" + programme_table("en")) + section("""
+<div class="prose" id="walking">
+<h2>Walking in 2027</h2>
+<p>Alongside the trips above, we&rsquo;re adding walking days and journeys. In the UK, Fab leads them as a Mountain Leader. In Valtellina we walk as peers, with the trip&rsquo;s Field Guide, and there will be at least two summer dates.</p>
+</div>""" + places([
+    ("North Snowdonia", "UK &middot; Mountain Leader", "Mountain days and journeys in the north of Eryri."),
+    ("Brecon Beacons", "UK &middot; Mountain Leader", "Long ridges and open hill days in South Wales."),
+    ("Cairngorms", "Scotland &middot; Mountain Leader", "Walking on the high plateau, with wild camping where Scottish access rights allow it."),
+    ("Lake District", "UK &middot; Mountain Leader", "Fell days and journeys in Cumbria."),
+    ("Pizzo dei Tre Signori", "Valtellina &middot; Summer", "The summit named for the three powers whose borders once met on it."),
+    ("Val Masino", "Valtellina &middot; Summer", "Walks in the granite valley below Val di Mello and the Masino peaks."),
+]) + '<p class="note" data-gap>Dates come once we know who&rsquo;s coming. Email <a href="mailto:' + EMAIL + '?subject=Walking%202027">' + EMAIL + '</a> with the place in the subject. <a href="how-it-works.html">Who leads and who pays &rarr;</a></p>') + section("""
 <div class="prose">
 <h2>How It Works</h2>
 <ul class="list">
@@ -624,6 +635,17 @@ plans27_it = head("2027", "Il programma di Fab Rides per l&rsquo;anno prossimo. 
 <h2>Il programma</h2>
 <p>Weekend lunghi sulle montagne d&rsquo;Italia e del Regno Unito, due viaggi pi&ugrave; lunghi nel nord di Karpathos, e un viaggio esplorativo in solitaria a Bergen. Ogni viaggio ha la sua pagina: aprila e dicci che ti interessa.</p>
 </div>""" + programme_table("it")) + section("""
+<div class="prose" id="walking">
+<h2>A piedi nel 2027</h2>
+<p>Oltre ai viaggi qui sopra, aggiungiamo giornate e traversate a piedi. Nel Regno Unito le guida Fab come Mountain Leader. In Valtellina camminiamo da compagni, con la Field Guide del viaggio, e ci saranno almeno due date d&rsquo;estate.</p>
+</div>""" + places([
+    ("Nord di Snowdonia", "Regno Unito &middot; Mountain Leader", "Giornate e traversate in montagna nel nord di Eryri."),
+    ("Brecon Beacons", "Regno Unito &middot; Mountain Leader", "Lunghe creste e giornate in collina aperta nel Galles del sud."),
+    ("Cairngorms", "Scozia &middot; Mountain Leader", "Cammino sull&rsquo;altopiano, con il bivacco in tenda dove le regole di accesso scozzesi lo permettono."),
+    ("Lake District", "Regno Unito &middot; Mountain Leader", "Giornate e traversate sui fell della Cumbria."),
+    ("Pizzo dei Tre Signori", "Valtellina &middot; Estate", "La cima che prende il nome dai tre poteri i cui confini un tempo si incontravano lass&ugrave;."),
+    ("Val Masino", "Valtellina &middot; Estate", "Camminate nella valle di granito sotto la Val di Mello e le cime del Masino."),
+]) + '<p class="note" data-gap>Le date arrivano quando sappiamo chi viene. Scrivi a <a href="mailto:' + EMAIL + '?subject=A%20piedi%202027">' + EMAIL + '</a> con il posto nell&rsquo;oggetto. <a href="how-it-works-it.html">Chi guida e chi paga &rarr;</a></p>') + section("""
 <div class="prose">
 <h2>Come funziona</h2>
 <ul class="list">

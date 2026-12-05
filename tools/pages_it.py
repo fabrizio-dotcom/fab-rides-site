@@ -37,7 +37,7 @@ def build(h):
   <div class="card"><h3>Bici</h3><p>Mountain bike tra Hampshire, Surrey Hills e Dolomiti. Prima la compagnia, poi la prestazione.</p><a class="more" href="ride-it.html">Scopri &rarr;</a></div>
   <div class="card"><h3>Arrampicata</h3><p>Pareti indoor e falesie all&rsquo;aperto, da Swanage alle Alpi. Tutti i livelli, niente ego.</p><a class="more" href="climb-it.html">Scopri &rarr;</a></div>
   <div class="card"><h3>Sci</h3><p>Avventure invernali in Valtellina e sulle Alpi. Piste, scialpinismo, linee fresche.</p><a class="more" href="ski-it.html">Scopri &rarr;</a></div>
-  <div class="card"><h3>Cammino, escursioni, corsa</h3><p>Giornate in montagna a piedi: escursioni di un giorno e traversate di pi&ugrave; giorni con Fab come Mountain Leader, trail running, e una settimana sui sentieri del nord di Karpathos.</p><a class="more" href="trip-karpathos-2027-it.html">Scopri &rarr;</a></div>
+  <div class="card"><h3>Cammino, escursioni, corsa</h3><p>Giornate in montagna a piedi con Fab come Mountain Leader nel nord di Snowdonia, nei Brecon Beacons, nei Cairngorms e nel Lake District. Escursioni estive in Valtellina, trail running, e una settimana sui sentieri del nord di Karpathos.</p><a class="more" href="2027-it.html#walking">Scopri &rarr;</a></div>
 </div>""") + section("<h2>Il nostro ritmo</h2>" + rhythm_note() + table(["Quando", "Cosa", "Per chi"], [
         ["<strong>Luned&igrave;, mercoled&igrave; e venerd&igrave; sera</strong>", "Arrampicata indoor al Parthian di Southampton", "Tutti i livelli"],
         ["<strong>Venerd&igrave; mattina</strong>", "Giro locale in MTB", "Habitu&eacute;, orari flessibili"],
