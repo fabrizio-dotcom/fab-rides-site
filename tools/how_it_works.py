@@ -32,7 +32,7 @@ def build(h):
             card("Fab alone", "Solo scouting", "Bergen, April 2027", "nothing. Fab pays his own way.", P),
         ])
         + group("Fab leads", "Inside Fab&rsquo;s own qualifications, in the UK.", [
-            card("Mountain Leader", "Walking days and journeys", "Day walks and multi-day journeys, camping where it&rsquo;s legal", "from &pound;200 a day for the group, up to six, plus shared costs. The day rate covers the planning.", P),
+            card("Mountain Leader", "Walking days and journeys", "North Snowdonia, the Brecon Beacons, the Cairngorms and the Lake District: day walks and multi-day journeys, camping where it&rsquo;s legal", "from &pound;200 a day for the group, up to six, plus shared costs. The day rate covers the planning.", P),
             card("Level 2 MTB Leader", "Bike days further from home", "Day or weekend rides beyond our local loops", "shared costs, the planning fee, and &pound;5 a day each for the trail builders.", P),
         ])
         + group("We go as peers, with a Field Guide", "Nobody is paid to lead. Fab plans each trip and writes it up in a Field Guide. Each of us buys it, for every trip.", [
@@ -47,7 +47,7 @@ def build(h):
             ("Travel and stay", "Transfers and accommodation, at cost."),
             ("Guide or leader", "Their full rate, split across the group."),
             ("Planning fee", "10%, only when a professional leads or on UK bike days Fab leads. It pays for planning, never for guiding."),
-            ("Field Guide", "On peer trips: a PDF written for that trip, with the route, timings, maps, logistics, where to sleep and the bad-weather options. Each trip has its own, because the days, the conditions and the plan change every time, so everyone coming buys it for every trip, even to a place we&rsquo;ve been before. Anyone else can buy it too, and it doesn&rsquo;t book a place. It&rsquo;s how the planning is paid for."),
+            ("Field Guide", "On peer trips: a PDF written for that trip, with the route, timings, maps, logistics, where to sleep and the bad-weather options. Each trip has its own, because the days, the conditions and the plan change every time, so everyone coming buys it for every trip, even to a place we&rsquo;ve been before. Anyone else can buy it too, and it doesn&rsquo;t book a place. It&rsquo;s how the planning is paid for. <a href=\"field-guides.html\">Field Guides &rarr;</a>"),
             ("Donation", "&pound;5 per person per day: the Soccorso Alpino in Italy, a mountain rescue team at home, or the trail builders on bike days."),
         ])) + section("""
 <div class="prose">
@@ -80,7 +80,7 @@ def build(h):
             card("Fab da solo", "Esplorazione in solitaria", "Bergen, aprile 2027", "niente. Fab paga per sé.", P),
         ])
         + group("Guida Fab", "Dentro le qualifiche di Fab, nel Regno Unito.", [
-            card("Mountain Leader", "Giornate e traversate a piedi", "Giornate di cammino e traversate di più giorni, in tenda dove è permesso", "da £200 al giorno per il gruppo, fino a sei persone, più i costi condivisi. La tariffa copre l’organizzazione.", P),
+            card("Mountain Leader", "Giornate e traversate a piedi", "Nord di Snowdonia, Brecon Beacons, Cairngorms e Lake District: giornate di cammino e traversate di più giorni, in tenda dove è permesso", "da £200 al giorno per il gruppo, fino a sei persone, più i costi condivisi. La tariffa copre l’organizzazione.", P),
             card("MTB Leader Level 2", "Bici lontano da casa", "Giornate o weekend oltre i nostri giri abituali", "costi condivisi, il 10% per l’organizzazione, e £5 a testa al giorno per chi costruisce i sentieri.", P),
         ])
         + group("Andiamo da compagni, con una Field Guide", "Nessuno è pagato per guidare. Fab organizza ogni viaggio e lo mette per iscritto in una Field Guide. Ognuno la compra, per ogni viaggio.", [
@@ -95,7 +95,7 @@ def build(h):
             ("Viaggio e alloggio", "Trasferimenti e alloggio, a prezzo di costo."),
             ("Guida o leader", "La tariffa piena, divisa nel gruppo."),
             ("Organizzazione", "10%, solo quando guida un professionista o nelle giornate in bici che Fab guida nel Regno Unito. Paga l’organizzazione, mai l’accompagnamento."),
-            ("Field Guide", "Nei viaggi da compagni: un PDF scritto per quel viaggio, con percorso, tempi, mappe, logistica, dove dormire e le alternative se il tempo cambia. Ogni viaggio ha la sua, perché giornate, condizioni e programma cambiano ogni volta: chi viene la compra per ogni viaggio, anche in un posto dove siamo già stati. Chiunque altro può comprarla, e non prenota un posto. È così che si paga l’organizzazione."),
+            ("Field Guide", "Nei viaggi da compagni: un PDF scritto per quel viaggio, con percorso, tempi, mappe, logistica, dove dormire e le alternative se il tempo cambia. Ogni viaggio ha la sua, perché giornate, condizioni e programma cambiano ogni volta: chi viene la compra per ogni viaggio, anche in un posto dove siamo già stati. Chiunque altro può comprarla, e non prenota un posto. È così che si paga l’organizzazione. <a href=\"field-guides-it.html\">Field Guide &rarr;</a>"),
             ("Donazione", "£5 a persona al giorno: il Soccorso Alpino in Italia, una squadra di mountain rescue nel Regno Unito, o chi costruisce i sentieri nelle giornate in bici."),
         ])) + section("""
 <div class="prose">

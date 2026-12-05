@@ -217,7 +217,7 @@ PLACES_IT = {
         "facts": [
             ("Dove", "Valgerola, Val Tartano, Valle Spluga (Italia) e il Passo del Maloja (Svizzera)"),
             ("Cosa facciamo", "Scialpinismo, pi&ugrave; giornate in pista a Pescegallo, Madesimo e Chiesa in Valmalenco"),
-            ("Quando", "Viaggi a gennaio e ad aprile"),
+            ("Quando", "Viaggi a febbraio e marzo 2027"),
             ("Per chi", "Scialpinisti di livello intermedio sicuri, con l&rsquo;attrezzatura completa. Non per principianti."),
         ],
         "sections": [
