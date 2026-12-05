@@ -140,7 +140,7 @@ table { border-collapse: collapse; width: 100%; min-width: 560px; }
 th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .08em; font-size: .95rem; color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
-td strong { white-space: nowrap; }
+@media (min-width: 601px) { td strong { white-space: nowrap; } }
 @media (max-width: 600px) {
   .table-wrap { overflow: visible; }
   table { min-width: 0; }
