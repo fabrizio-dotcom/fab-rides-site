@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pages_it
 import field_guides
 import how_it_works
+import fanurio
 import trips_2027
 from places import LINKS, PLACES
 from places_it import LINKS_IT, PLACES_IT
@@ -26,7 +27,7 @@ EMAIL = "fab@fab-rides.co.uk"
 NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "2027.html", "join.html"]
 # Pages that sit under a menu item (the item stays highlighted on them).
 # Every trip-*.html page sits under the 2027 menu item.
-NAV_PARENT = {"how-it-works.html": "join.html", "field-guides.html": "where-we-gather.html"}
+NAV_PARENT = {"how-it-works.html": "join.html", "field-guides.html": "where-we-gather.html", "san-fanurio.html": "index.html"}
 
 # English is the main version. Every page has an Italian twin with the same name plus "-it"
 # (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
@@ -215,6 +216,7 @@ home = f"""
 <p>The most profound insights arrive in motion. Not in meeting rooms. Not on screens. Through the physical reality of shared effort: grinding up a climb together, belaying someone through their crux move, reading the mountain before the weather turns.</p>
 <p>Fab Rides isn&rsquo;t a club, and it isn&rsquo;t about making money. There are no clients here, only fellow adventurers. What we trade is time, effort and stories. <em>Pochi ma buoni.</em> Few but good.</p>
 <blockquote>Real adventure takes you out of your comfort zone with no idea of what the outcome will be.</blockquote>
+<p><a href="san-fanurio.html">San Fanurio, the saint of things found, and why we keep him close &rarr;</a></p>
 </div>""") + section("""
 <h2>What We Do</h2>
 <div class="grid">
@@ -729,10 +731,13 @@ how_en, how_it = how_it_works.build(SimpleNamespace(head=head, section=section, 
 PAGES.update(how_en)
 fg_en, fg_it = field_guides.build(SimpleNamespace(head=head, section=section, EMAIL=EMAIL, PLACES=PLACES, PLACES_IT=PLACES_IT))
 PAGES.update(fg_en)
+fan_en, fan_it = fanurio.build(SimpleNamespace(head=head, section=section, EMAIL=EMAIL, FFFN=FFFN))
+PAGES.update(fan_en)
 PAGES_IT = pages_it.build(helpers_it)
 PAGES_IT.update(trips_it)
 PAGES_IT.update(how_it)
 PAGES_IT.update(fg_it)
+PAGES_IT.update(fan_it)
 PAGES_IT.update({
     "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
     "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),

@@ -31,6 +31,7 @@ def build(h):
 <p>Le intuizioni pi&ugrave; profonde arrivano in movimento. Non nelle sale riunioni. Non davanti a uno schermo. Arrivano dalla realt&agrave; fisica della fatica condivisa: macinare una salita insieme, fare sicura a qualcuno nel passo chiave, leggere la montagna prima che cambi il tempo.</p>
 <p>Fab Rides non &egrave; un club, e non serve a fare soldi. Qui non ci sono clienti, solo compagni d&rsquo;avventura. Quello che ci scambiamo &egrave; tempo, fatica e storie. <em>Pochi ma buoni.</em></p>
 <blockquote>La vera avventura ti porta fuori dalla tua zona di comfort, senza sapere come andr&agrave; a finire.</blockquote>
+<p><a href="san-fanurio-it.html">San Fanurio, il santo di ci&ograve; che si ritrova, e perch&eacute; lo teniamo vicino &rarr;</a></p>
 </div>""") + section("""
 <h2>Cosa facciamo</h2>
 <div class="grid">
