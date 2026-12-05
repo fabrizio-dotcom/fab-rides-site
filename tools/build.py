@@ -221,6 +221,7 @@ home = f"""
   <div class="card"><h3>Ride</h3><p>Mountain biking across Hampshire, Surrey Hills, and the Dolomites. Social first, performance second.</p><a class="more" href="ride.html">Explore &rarr;</a></div>
   <div class="card"><h3>Climb</h3><p>Indoor walls and outdoor crags from Swanage to the Alps. All abilities, no ego.</p><a class="more" href="climb.html">Explore &rarr;</a></div>
   <div class="card"><h3>Ski</h3><p>Winter adventures in Valtellina and the wider Alps. Groomers, touring, fresh lines.</p><a class="more" href="ski.html">Explore &rarr;</a></div>
+  <div class="card"><h3>Walk, Hike, Run</h3><p>Mountain days on foot: day walks and multi-day journeys with Fab as Mountain Leader, trail runs, and a week on the paths of North Karpathos.</p><a class="more" href="trip-karpathos-2027.html">Explore &rarr;</a></div>
 </div>""") + section("<h2>Our Rhythm</h2>" + rhythm_note() + table(["When", "What", "Who"], [
     ["<strong>Mon, Wed, Fri evenings</strong>", "Indoor climbing at Parthian Southampton", "All levels"],
     ["<strong>Friday mornings</strong>", "Local MTB loop", "Regulars, flexible schedules"],
@@ -656,12 +657,12 @@ PLACE_UI = {
     "en": {"gather": "where-we-gather.html", "gather_label": "Where We Gather", "join": "join.html",
            "come": "Come along", "come_text": "Sessions and trips are announced in the Signal group. Get in touch and we&rsquo;ll add you.",
            "join_btn": "Join Us", "all": "All places",
-           "fg_tag": "Field Guide", "fg_title": "Go on your own", "fg_text": "The Field Guide for {name} puts our routes by season, where to sleep and eat, the people we trust and the story of the place in one PDF. It&rsquo;s in preparation.",
+           "fg_tag": "Field Guide", "fg_title": "Go on your own", "fg_text": "The Field Guide for {name} puts our routes by season, where to sleep and eat, the people we trust and the story of the place in one PDF: &pound;9, with next year&rsquo;s update free. It&rsquo;s in preparation.",
            "fg_btn": "Tell me when it&rsquo;s ready", "fg_all": "All Field Guides", "fg_page": "field-guides.html"},
     "it": {"gather": "where-we-gather-it.html", "gather_label": "Dove ci ritroviamo", "join": "join-it.html",
            "come": "Vieni con noi", "come_text": "Uscite e viaggi vengono annunciati nel gruppo Signal. Scrivici e ti aggiungiamo.",
            "join_btn": "Unisciti a noi", "all": "Tutti i posti",
-           "fg_tag": "Field Guide", "fg_title": "Vai per conto tuo", "fg_text": "La Field Guide di {name} mette in un PDF i nostri percorsi per stagione, dove dormire e mangiare, le persone di cui ci fidiamo e la storia del posto. &Egrave; in preparazione.",
+           "fg_tag": "Field Guide", "fg_title": "Vai per conto tuo", "fg_text": "La Field Guide di {name} mette in un PDF i nostri percorsi per stagione, dove dormire e mangiare, le persone di cui ci fidiamo e la storia del posto: £9, con l&rsquo;aggiornamento dell&rsquo;anno dopo gratis. &Egrave; in preparazione.",
            "fg_btn": "Avvisami quando &egrave; pronta", "fg_all": "Tutte le Field Guide", "fg_page": "field-guides-it.html"},
 }
 

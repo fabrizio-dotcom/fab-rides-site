@@ -1,31 +1,15 @@
 """Field Guides: what we know about each place, written down and sold on its own, without a trip.
 English and Italian. tools/build.py calls build(h) and adds both pages, and uses GUIDE_PLACES
 to put a Field Guide box on each of those place pages.
-The draft-note box lists Fabrizio's open decisions; tools/check.py fails until it is removed."""
+Prices, first guides, ordering by email and the free yearly update confirmed by Fabrizio on 5 Dec 2026."""
 
 # Places that get a Place Field Guide (keys of PLACES in tools/places.py), in the order shown.
 GUIDE_PLACES = [
-    "valtellina-ski-touring", "valle-dei-forni", "valtellina", "lake-como", "dolomites", "bormio", "livigno",
-    "portland", "swanage", "surrey-hills", "qecp", "winchester",
+    "valtellina-ski-touring", "lake-como", "valle-dei-forni", "valtellina", "dolomites", "bormio", "livigno",
+    "swanage", "winchester", "portland", "surrey-hills", "qecp",
 ]
-
-DRAFT_EN = """<div class="draft-note"><p class="eyebrow">Draft for Fab to review</p>
-<p>Decisions to take before this page goes live:</p>
-<ul class="list">
-<li>Price of a Place Field Guide (suggested &pound;9) and of a region collection, for example all of Valtellina (suggested &pound;20)?</li>
-<li>Which three guides come first, and when are they ready? Suggested: Valtellina ski touring, Lake Como and Lecco, Swanage.</li>
-<li>Payment: a SumUp link per guide (needs your approval of the payment domain), or pay by email request for now?</li>
-<li>Do buyers get the next year&rsquo;s update free?</li>
-</ul></div>"""
-
-DRAFT_IT = """<div class="draft-note"><p class="eyebrow">Bozza da rivedere per Fab</p>
-<p>Decisioni da prendere prima che questa pagina vada online:</p>
-<ul class="list">
-<li>Prezzo di una Field Guide di un posto (consigliato £9) e di una raccolta per regione, per esempio tutta la Valtellina (consigliato £20)?</li>
-<li>Quali tre guide escono per prime, e quando sono pronte? Consigliate: Valtellina scialpinismo, Lago di Como e Lecco, Swanage.</li>
-<li>Pagamento: un link SumUp per ogni guida (serve la tua approvazione del dominio di pagamento), o per ora su richiesta via email?</li>
-<li>Chi compra riceve gratis l&rsquo;aggiornamento dell&rsquo;anno dopo?</li>
-</ul></div>"""
+# The first guides Fabrizio is writing (decided 5 Dec 2026).
+FIRST = {"valtellina-ski-touring", "lake-como", "swanage", "winchester"}
 
 
 def build(h):
@@ -42,19 +26,20 @@ def build(h):
         places = PLACES_IT if lang == "it" else PLACES
         sfx = "-it" if lang == "it" else ""
         tag = "In preparazione" if lang == "it" else "In preparation"
+        first = "Tra le prime" if lang == "it" else "Coming first"
         ask = "Avvisami" if lang == "it" else "Tell me when it&rsquo;s ready"
         regions = [("Alpi" if lang == "it" else "The Alps", GUIDE_PLACES[:7]), ("Regno Unito" if lang == "it" else "The UK", GUIDE_PLACES[7:])]
         out = ""
         for title, keys in regions:
             cards = "".join(
-                f'<div class="card place"><span class="tag">{tag}</span><h4><a href="place-{k}{sfx}.html">{places[k]["name"]}</a></h4>'
+                f'<div class="card place"><span class="tag">{first if k in FIRST else tag}</span><h4><a href="place-{k}{sfx}.html">{places[k]["name"]}</a></h4>'
                 f'<p>{places[k]["tagline"]}</p><a class="more" href="{mailto(places[k]["name"], lang)}">{ask} &rarr;</a></div>'
                 for k in keys)
             out += f'<h3 data-gap>{title}</h3><div class="grid">{cards}</div>'
         return out
 
     en = head("Field Guides", "Everything we know about a place, written down. Go on your own, go better prepared, and keep Fab Rides going.") \
-        + section(DRAFT_EN) + section(facts([
+        + section(facts([
             ("Written by us", "From our own days on the hill, not from the internet."),
             ("One place, one guide", "Every place we know well gets its own."),
             ("Updated every year", "Conditions, huts and people change. So does the guide."),
@@ -72,6 +57,11 @@ def build(h):
             ("The story of the place", "Why the terraces are there, who built the mule paths, what the names mean, and the wine made on the steepest slopes."),
             ("Safety", "Where the bulletins are, who to call, what to carry, when to turn back."),
             ("Maps", "Our routes as GPX files, ready for your phone or watch."),
+        ])) + section("""<h2>Prices</h2>""" + facts([
+            ("Place Field Guide", "&pound;9 for one place."),
+            ("Region collection", "&pound;20 for every guide in a region, for example all of Valtellina."),
+            ("Next year", "The yearly update is free for everyone who bought the guide."),
+            ("How to order", "Email us with the guide you want and we&rsquo;ll reply with the payment details. Paying online is coming soon."),
         ])) + section("""
 <div class="prose">
 <h2>Why Buy One</h2>
@@ -81,7 +71,7 @@ def build(h):
 <div class="callout"><h3>Know a place we should write up?</h3><p>Tell us where, and why. The best guides start with someone saying &ldquo;you have to go there&rdquo;.</p><div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject=Field%20Guides">Email Fab Rides &rarr;</a><a class="btn ghost" href="where-we-gather.html">Where We Gather</a></div></div>""")
 
     it = head("Field Guide", "Tutto quello che sappiamo di un posto, messo per iscritto. Vai da solo, vai preparato, e aiuta Fab Rides ad andare avanti.") \
-        + section(DRAFT_IT) + section(facts([
+        + section(facts([
             ("Scritte da noi", "Dalle nostre giornate in montagna, non da internet."),
             ("Un posto, una guida", "Ogni posto che conosciamo bene ha la sua."),
             ("Aggiornate ogni anno", "Condizioni, rifugi e persone cambiano. Anche la guida."),
@@ -99,6 +89,11 @@ def build(h):
             ("La storia del posto", "Perché ci sono i terrazzamenti, chi ha costruito le mulattiere, cosa vogliono dire i nomi, e il vino che nasce sui pendii più ripidi."),
             ("Sicurezza", "Dove trovare i bollettini, chi chiamare, cosa portare, quando tornare indietro."),
             ("Mappe", "I nostri percorsi in GPX, pronti per il telefono o l’orologio."),
+        ])) + section("""<h2>Prezzi</h2>""" + facts([
+            ("Field Guide di un posto", "£9 per un posto."),
+            ("Raccolta per regione", "£20 per tutte le guide di una regione, per esempio tutta la Valtellina."),
+            ("L’anno dopo", "L’aggiornamento annuale è gratis per chi ha comprato la guida."),
+            ("Come ordinarla", "Scrivici quale guida vuoi e ti rispondiamo con i dati per il pagamento. Il pagamento online arriva presto."),
         ])) + section("""
 <div class="prose">
 <h2>Perché comprarne una</h2>
