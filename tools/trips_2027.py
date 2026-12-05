@@ -5,7 +5,7 @@ SKI_RULES_EN = """<ul class="list">
 <li><strong>For confident intermediate ski tourers</strong> with their own full kit. Not for beginners.</li>
 <li><strong>Avalanche kit for everyone:</strong> transceiver, probe, shovel and skins, and you know how to use them. We practise searches together.</li>
 <li><strong>We read the avalanche bulletin every day</strong> and choose the route by it.</li>
-<li><strong>We aren&rsquo;t mountain guides.</strong> When we&rsquo;re three or more, a local guida alpina leads, Fab assists, and we share the guide&rsquo;s fee openly. With fewer of us, you decide whether the tour, the snow and the terrain are right for you, and you can turn back at any time. <a href="how-it-works.html">Who leads and who pays &rarr;</a></li>
+<li><strong>We aren&rsquo;t mountain guides.</strong> Before each trip, Fab decides with the group whether a local guida alpina leads, by the objective and our experience; with five or more, one always does. When a guide comes, Fab assists and we share the guide&rsquo;s fee openly. When we go as peers, you decide whether the tour, the snow and the terrain are right for you, and you can turn back at any time. <a href="how-it-works.html">Who leads and who pays &rarr;</a></li>
 <li><strong>Insurance</strong> that covers ski touring and mountain rescue abroad.</li>
 </ul>
 <p><a href="place-valtellina-ski-touring.html">How we ski tour &rarr;</a></p>"""
@@ -14,7 +14,7 @@ SKI_RULES_IT = """<ul class="list">
 <li><strong>Per scialpinisti di livello intermedio sicuri</strong>, con la loro attrezzatura completa. Non per principianti.</li>
 <li><strong>Kit di autosoccorso per tutti:</strong> ARTVA, sonda, pala e pelli, e saperli usare. Ci esercitiamo insieme nella ricerca.</li>
 <li><strong>Leggiamo il bollettino valanghe ogni giorno</strong> e scegliamo il percorso di conseguenza.</li>
-<li><strong>Non siamo guide alpine.</strong> Quando siamo tre o pi&ugrave;, guida una guida alpina locale, Fab fa da assistente, e la tariffa della guida la dividiamo in modo trasparente. Se siamo meno, decidi tu se la gita, la neve e il terreno fanno per te, e puoi tornare indietro in qualsiasi momento. <a href="how-it-works-it.html">Chi guida e chi paga &rarr;</a></li>
+<li><strong>Non siamo guide alpine.</strong> Prima di ogni viaggio, Fab decide con il gruppo se serve una guida alpina locale, in base all&rsquo;obiettivo e alla nostra esperienza; in cinque o pi&ugrave;, c&rsquo;&egrave; sempre. Quando c&rsquo;&egrave; una guida, Fab fa da assistente e la tariffa la dividiamo in modo trasparente. Quando andiamo da compagni, decidi tu se la gita, la neve e il terreno fanno per te, e puoi tornare indietro in qualsiasi momento. <a href="how-it-works-it.html">Chi guida e chi paga &rarr;</a></li>
 <li><strong>Assicurazione</strong> che copra lo scialpinismo e il soccorso in montagna all&rsquo;estero.</li>
 </ul>
 <p><a href="place-valtellina-ski-touring-it.html">Come facciamo scialpinismo &rarr;</a></p>"""
@@ -22,14 +22,14 @@ SKI_RULES_IT = """<ul class="list">
 CLIMB_RULES_EN = """<ul class="list">
 <li><strong>Helmets are mandatory</strong> on our outdoor days.</li>
 <li>Bring your own <strong>harness, helmet and shoes</strong>; tell us what other gear you have and we share the rest.</li>
-<li><strong>Our days are informal.</strong> We climb together as friends and share what we know; none of it is professional instruction. On trips abroad with three or more of us, a local guide leads and we share the fee openly.</li>
+<li><strong>Our days are informal.</strong> We climb together as friends and share what we know; none of it is professional instruction. On trips abroad, a local guide leads when the objective needs one, and always with five or more; we share the fee openly.</li>
 <li><strong>Insurance</strong> that covers climbing, and mountain rescue when we&rsquo;re abroad.</li>
 </ul>"""
 
 CLIMB_RULES_IT = """<ul class="list">
 <li><strong>Il casco &egrave; obbligatorio</strong> nelle nostre giornate all&rsquo;aperto.</li>
 <li>Porta <strong>imbrago, casco e scarpette</strong> tuoi; dicci che altro materiale hai e il resto lo condividiamo.</li>
-<li><strong>Le nostre giornate sono informali.</strong> Arrampichiamo insieme da amici e condividiamo quello che sappiamo; niente di tutto questo &egrave; insegnamento professionale. Nei viaggi all&rsquo;estero in tre o pi&ugrave;, guida una guida locale e la tariffa la dividiamo in modo trasparente.</li>
+<li><strong>Le nostre giornate sono informali.</strong> Arrampichiamo insieme da amici e condividiamo quello che sappiamo; niente di tutto questo &egrave; insegnamento professionale. Nei viaggi all&rsquo;estero guida una guida locale quando l&rsquo;obiettivo lo richiede, e sempre in cinque o pi&ugrave;; la tariffa la dividiamo in modo trasparente.</li>
 <li><strong>Assicurazione</strong> che copra l&rsquo;arrampicata, e il soccorso in montagna quando siamo all&rsquo;estero.</li>
 </ul>"""
 
