@@ -40,6 +40,7 @@ def build(h):
     ]) + """
 <p data-gap>Niente sistemi di prenotazione. Solo un invito a unirti a noi.</p>
 <p>Per ora Fab Rides opera sotto Fab Campaigns Ltd. Stiamo decidendo se restare cos&igrave; o dare a Fab Rides una struttura sua, e condivideremo qui la decisione.</p>
+<p><a href="how-it-works-it.html">Come funziona Fab Rides: chi guida e chi paga &rarr;</a></p>
 <div class="btn-row"><a class="btn ghost" href="where-we-gather-it.html">Guarda dove ci ritroviamo &rarr;</a><a class="btn" href="join-it.html">Unisciti alla comunit&agrave; &rarr;</a></div>""") + section(f"""
 <div class="prose">
 <h2>Fab Riders</h2>
@@ -54,6 +55,7 @@ def build(h):
 <h2>Come pedaliamo</h2>
 <p>Ogni uscita &egrave; prima di tutto compagnia, poi prestazione. Aspettiamo agli incroci. Ci raggruppiamo in salita. Ci fermiamo per le foto, per due chiacchiere, per il panorama. Lo scopo non &egrave; battere un segmento. &Egrave; vivere un&rsquo;esperienza insieme.</p>
 <p>Questo non vuol dire che non ci spingiamo. Alcune uscite sono tecniche. Alcune sono lunghe. Alcune hanno salite e discese vere che metteranno alla prova la tua guida. Ma nessuno resta indietro, e nessuno si sente un peso per il gruppo.</p>
+<p>Fab &egrave; Mountain Bike Leader Level 2 di British Cycling. I giri vicino a casa restano gratuiti e informali. Le giornate pi&ugrave; lunghe lontano da casa le guida Fab, con i costi in chiaro. <a href="how-it-works-it.html">Come funziona &rarr;</a></p>
 <h3>Cosa aspettarsi</h3>
 <ul class="list">
 <li><strong>Ritmo:</strong> da conversazione. Se non riusciamo a parlare, stiamo andando troppo forte.</li>
@@ -197,6 +199,7 @@ def build(h):
 <p class="note">Questa &egrave; una traduzione: in caso di dubbio fa fede la versione inglese di questa pagina.</p>
 <h3>Costi, in trasparenza</h3>
 <p>Fab Rides non &egrave; qui per fare profitto. Quando una giornata o un viaggio ha costi reali, li dividiamo in modo equo e trasparente: viaggio, alloggio, guide quando le usiamo, e la formazione che ci tiene al sicuro. Saprai quanto costa una cosa, e cosa copre, prima di impegnarti. Coprire quei costi tiene in vita Fab Rides. Creare valore per chi viene con noi &egrave; il motivo per cui lo facciamo.</p>
+<p><a href="how-it-works-it.html">Chi guida e chi paga, per ogni tipo di giornata &rarr;</a></p>
 </div>""") + section("""
 <h2>Chi si unisce</h2>
 <div class="grid">

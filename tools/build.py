@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pages_it
+import how_it_works
 import trips_2027
 from places import LINKS, PLACES
 from places_it import LINKS_IT, PLACES_IT
@@ -24,7 +25,7 @@ EMAIL = "fab@fab-rides.co.uk"
 NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "2027.html", "join.html"]
 # Pages that sit under a menu item (the item stays highlighted on them).
 # Every trip-*.html page sits under the 2027 menu item.
-NAV_PARENT = {}
+NAV_PARENT = {"how-it-works.html": "join.html"}
 
 # English is the main version. Every page has an Italian twin with the same name plus "-it"
 # (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
@@ -222,6 +223,7 @@ home = f"""
 ]) + """
 <p data-gap>No booking systems. Just an invitation to join.</p>
 <p>For now, Fab Rides runs under Fab Campaigns Ltd. We&rsquo;re deciding whether to keep it that way or give Fab Rides a structure of its own, and we&rsquo;ll share the decision here.</p>
+<p><a href="how-it-works.html">How Fab Rides works: who leads and who pays &rarr;</a></p>
 <div class="btn-row"><a class="btn ghost" href="where-we-gather.html">See Where We Gather &rarr;</a><a class="btn" href="join.html">Join the Community &rarr;</a></div>""") + section(f"""
 <div class="prose">
 <h2>Fab Riders</h2>
@@ -236,6 +238,7 @@ ride = head("Ride", "Social mountain biking. No egos. No drop rides. Just good t
 <h2>How We Ride</h2>
 <p>Every ride is social first, performance second. We wait at junctions. We regroup on climbs. We stop for photos, for chats, for the view. The goal isn&rsquo;t to smash a segment. It&rsquo;s to share an experience.</p>
 <p>That doesn&rsquo;t mean we don&rsquo;t push ourselves. Some rides are technical. Some are long. Some involve proper climbing and descending that&rsquo;ll test your bike handling. But no one gets left behind, and no one feels like they&rsquo;re holding the group back.</p>
+<p>Fab is a British Cycling Level 2 Mountain Bike Leader. Local rides stay free and informal. Longer days further from home are led by Fab and costed openly. <a href="how-it-works.html">How it works &rarr;</a></p>
 <h3>What to Expect</h3>
 <ul class="list">
 <li><strong>Pace:</strong> Conversational. If we can&rsquo;t chat, we&rsquo;re going too hard.</li>
@@ -378,6 +381,7 @@ join = head("Join the Community", "No membership form. No subscription. No perfo
 <p>Make sure you&rsquo;re insured for what you plan to do, including mountain rescue when we&rsquo;re abroad.</p>
 <h3>Costs, kept honest</h3>
 <p>Fab Rides isn&rsquo;t here to make a profit. When a day or a trip has real costs, we share them fairly and openly: travel, accommodation, guides when we use them, and the training that keeps us safe. You&rsquo;ll know what something costs, and what that covers, before you commit. Covering those costs keeps Fab Rides going. Creating value for the people who come along is the reason we do it.</p>
+<p><a href="how-it-works.html">Who leads and who pays, for every kind of day &rarr;</a></p>
 </div>""") + section("""
 <h2>Who Joins</h2>
 <div class="grid">
@@ -568,25 +572,25 @@ bergen27_it = trip_head("2027-it.html", "2027", "Bergen", "Un primo sguardo in s
 
 
 # 2027 overview: the programme, month by month. Add a trip = a row here and its page in tools/trips_2027.py.
-# (month EN, month IT, trip slug, name EN, name IT, what EN, what IT, kind EN, kind IT)
+# (month EN, month IT, trip slug, name EN, name IT, what EN, what IT, kind EN, kind IT, who leads EN, who leads IT)
 PROGRAMME_27 = [
-    ("February", "Febbraio", "trip-valgerola-2027", "Valgerola", "Valgerola", "Ski touring", "Scialpinismo", "Group long weekend", "Weekend lungo di gruppo"),
-    ("March", "Marzo", "trip-skis-and-rock-2027", "Skis and Rock: Bergamasque Alps or Spluga, and Lecco", "Sci e roccia: Orobie bergamasche o Spluga, e Lecco", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo"),
-    ("April", "Aprile", "trip-bergen-2027", "Bergen, Norway", "Bergen, Norvegia", "Mountains and fjords around One Ocean Week", "Montagne e fiordi durante la One Ocean Week", "Solo scouting", "Esplorativo in solitaria"),
-    ("May", "Maggio", "trip-forni-2027", "Valle dei Forni", "Valle dei Forni", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo"),
-    ("End of May", "Fine maggio", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito"),
-    ("June", "Giugno", "trip-sicily-2027", "Sicily", "Sicilia", "Sport climbing", "Arrampicata sportiva", "Group long weekend", "Weekend lungo di gruppo"),
-    ("June, maybe September", "Giugno, forse settembre", "trip-snowdonia-2027", "Snowdonia: Craig yr Ysfa", "Snowdonia: Craig yr Ysfa", "Mountain trad", "Trad di montagna", "Group long weekend", "Weekend lungo di gruppo"),
-    ("July", "Luglio", "trip-schiara-2027", "Schiara, Dolomiti Bellunesi", "Schiara, Dolomiti Bellunesi", "Via ferrata, nights out", "Vie ferrate, notti fuori", "Group long weekend", "Weekend lungo di gruppo"),
-    ("July to August", "Luglio-agosto", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito"),
+    ("February", "Febbraio", "trip-valgerola-2027", "Valgerola", "Valgerola", "Ski touring", "Scialpinismo", "Group long weekend", "Weekend lungo di gruppo", "A local guide when we&rsquo;re three or more", "Una guida locale quando siamo tre o pi&ugrave;"),
+    ("March", "Marzo", "trip-skis-and-rock-2027", "Skis and Rock: Bergamasque Alps or Spluga, and Lecco", "Sci e roccia: Orobie bergamasche o Spluga, e Lecco", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo", "A local guide when we&rsquo;re three or more", "Una guida locale quando siamo tre o pi&ugrave;"),
+    ("April", "Aprile", "trip-bergen-2027", "Bergen, Norway", "Bergen, Norvegia", "Mountains and fjords around One Ocean Week", "Montagne e fiordi durante la One Ocean Week", "Solo scouting", "Esplorativo in solitaria", "Fab, solo", "Fab, da solo"),
+    ("May", "Maggio", "trip-forni-2027", "Valle dei Forni", "Valle dei Forni", "Ski touring + climbing", "Scialpinismo + arrampicata", "Group long weekend", "Weekend lungo di gruppo", "A local guide when we&rsquo;re three or more", "Una guida locale quando siamo tre o pi&ugrave;"),
+    ("End of May", "Fine maggio", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito", "Fab hosts; an International Mountain Leader when needed", "Fab organizza; un International Mountain Leader quando serve"),
+    ("June", "Giugno", "trip-sicily-2027", "Sicily", "Sicilia", "Sport climbing", "Arrampicata sportiva", "Group long weekend", "Weekend lungo di gruppo", "A local guide when we&rsquo;re three or more", "Una guida locale quando siamo tre o pi&ugrave;"),
+    ("June, maybe September", "Giugno, forse settembre", "trip-snowdonia-2027", "Snowdonia: Craig yr Ysfa", "Snowdonia: Craig yr Ysfa", "Mountain trad", "Trad di montagna", "Group long weekend", "Weekend lungo di gruppo", "To be confirmed", "Da confermare"),
+    ("July", "Luglio", "trip-schiara-2027", "Schiara, Dolomiti Bellunesi", "Schiara, Dolomiti Bellunesi", "Via ferrata, nights out", "Vie ferrate, notti fuori", "Group long weekend", "Weekend lungo di gruppo", "A local guide when we&rsquo;re three or more", "Una guida locale quando siamo tre o pi&ugrave;"),
+    ("July to August", "Luglio-agosto", "trip-karpathos-2027", "North Karpathos, Greece", "Karpathos del nord, Grecia", "Hiking, trail running, nights out", "Escursionismo, trail running, notti fuori", "Almost a week, by invitation", "Quasi una settimana, su invito", "Fab hosts; an International Mountain Leader when needed", "Fab organizza; un International Mountain Leader quando serve"),
 ]
 
 
 def programme_table(lang):
     i = 1 if lang == "it" else 0
     sfx = "-it" if lang == "it" else ""
-    heads = ["Quando", "Viaggio", "Cosa", "Formato"] if lang == "it" else ["When", "Trip", "What", "Format"]
-    rows = [[f"<strong>{r[0 + i]}</strong>", f'<a href="{r[2]}{sfx}.html">{r[3 + i]}</a>', r[5 + i], r[7 + i]] for r in PROGRAMME_27]
+    heads = ["Quando", "Viaggio", "Cosa", "Formato", "Chi guida"] if lang == "it" else ["When", "Trip", "What", "Format", "Who leads"]
+    rows = [[f"<strong>{r[0 + i]}</strong>", f'<a href="{r[2]}{sfx}.html">{r[3 + i]}</a>', r[5 + i], r[7 + i], r[9 + i]] for r in PROGRAMME_27]
     return table(heads, rows)
 
 
@@ -601,7 +605,7 @@ plans27 = head("2027", "The Fab Rides programme for next year. Months for now; d
 <li><strong>Express your interest</strong> on the trip&rsquo;s page, by email. It&rsquo;s the start of a conversation, not a booking.</li>
 <li><strong>Groups come together by invitation,</strong> so that everyone shares a similar ability, the same values and the same reason for going.</li>
 <li><strong>Dates follow,</strong> once we know who&rsquo;s coming and when they&rsquo;re free.</li>
-<li><strong>Costs are shared fairly and openly.</strong> You&rsquo;ll know what a trip costs, and what that covers, before you commit.</li>
+<li><strong>Costs are shared fairly and openly.</strong> You&rsquo;ll know what a trip costs, and what that covers, before you commit. <a href="how-it-works.html">Who leads and who pays &rarr;</a></li>
 </ul>
 </div>""") + section("""
 <div class="callout"><h3>More to come</h3><p>Other trips will join this programme as they take shape. Get in touch to hear about them first.</p><a class="btn" href="join.html#contact">Get in Touch &rarr;</a></div>""")
@@ -617,7 +621,7 @@ plans27_it = head("2027", "Il programma di Fab Rides per l&rsquo;anno prossimo. 
 <li><strong>Manifesta il tuo interesse</strong> dalla pagina del viaggio, via email. &Egrave; l&rsquo;inizio di una conversazione, non una prenotazione.</li>
 <li><strong>I gruppi si formano su invito,</strong> perch&eacute; tutti abbiano un livello simile, gli stessi valori e lo stesso motivo per partire.</li>
 <li><strong>Le date arrivano dopo,</strong> quando sappiamo chi viene e quando &egrave; libero.</li>
-<li><strong>I costi si dividono in modo equo e trasparente.</strong> Saprai quanto costa un viaggio, e cosa copre, prima di impegnarti.</li>
+<li><strong>I costi si dividono in modo equo e trasparente.</strong> Saprai quanto costa un viaggio, e cosa copre, prima di impegnarti. <a href="how-it-works-it.html">Chi guida e chi paga &rarr;</a></li>
 </ul>
 </div>""") + section("""
 <div class="callout"><h3>Altri in arrivo</h3><p>Altri viaggi si aggiungeranno a questo programma man mano che prendono forma. Scrivici per saperlo per primo.</p><a class="btn" href="join-it.html#contact">Scrivici &rarr;</a></div>""")
@@ -680,8 +684,11 @@ helpers_it = SimpleNamespace(
 )
 trips_en, trips_it = trips_2027.build(SimpleNamespace(trip_head=trip_head, section=section, EMAIL=EMAIL))
 PAGES.update(trips_en)
+how_en, how_it = how_it_works.build(SimpleNamespace(head=head, section=section, table=table, EMAIL=EMAIL))
+PAGES.update(how_en)
 PAGES_IT = pages_it.build(helpers_it)
 PAGES_IT.update(trips_it)
+PAGES_IT.update(how_it)
 PAGES_IT.update({
     "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
     "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
