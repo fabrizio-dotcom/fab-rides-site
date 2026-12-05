@@ -43,13 +43,13 @@ def build(h):
             return section(f"""
 <div class="callout" id="interest">
 <h2>Manifesta il tuo interesse</h2>
-<p>Scrivi a <a href="mailto:{EMAIL}?subject={s}"><code>{EMAIL}</code></a> con &ldquo;{subject}&rdquo; nell&rsquo;oggetto: dicci la tua esperienza e cosa ti piacerebbe fare. Le date si fissano quando il gruppo prende forma.</p>
+<p>Scrivi a <a href="mailto:{EMAIL}?subject={s}"><code>{EMAIL}</code></a> con &ldquo;{subject}&rdquo; nell&rsquo;oggetto: dicci la tua esperienza e cosa ti piacerebbe fare. Le date si fissano quando il gruppo prende forma. Costi condivisi e Field Guide del viaggio li vedi prima di impegnarti. <a href="how-it-works-it.html">Chi guida e chi paga &rarr;</a></p>
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={s}">Manifesta interesse &rarr;</a><a class="btn ghost" href="2027-it.html">Tutto il programma 2027</a></div>
 </div>""")
         return section(f"""
 <div class="callout" id="interest">
 <h2>Express Your Interest</h2>
-<p>Email <a href="mailto:{EMAIL}?subject={s}"><code>{EMAIL}</code></a> with &ldquo;{subject}&rdquo; in the subject: tell us your experience and what you&rsquo;d like to do. Dates are set once the group takes shape.</p>
+<p>Email <a href="mailto:{EMAIL}?subject={s}"><code>{EMAIL}</code></a> with &ldquo;{subject}&rdquo; in the subject: tell us your experience and what you&rsquo;d like to do. Dates are set once the group takes shape. Shared costs and the trip&rsquo;s Field Guide are shown before you commit. <a href="how-it-works.html">Who leads and who pays &rarr;</a></p>
 <div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={s}">Express Interest &rarr;</a><a class="btn ghost" href="2027.html">The full 2027 programme</a></div>
 </div>""")
 

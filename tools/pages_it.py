@@ -43,7 +43,7 @@ def build(h):
         ["<strong>Venerd&igrave; mattina</strong>", "Giro locale in MTB", "Habitu&eacute;, orari flessibili"],
         ["<strong>Sabato</strong>", "Uscita principale della comunit&agrave;: Surrey Hills, QECP, giornate fuori porta", "Aperta a tutti"],
         ["<strong>Domenica mattina</strong>", "Giri per famiglie, ritmo pi&ugrave; tranquillo, caff&egrave; dopo il giro", "Famiglie, chi ha iniziato da poco"],
-        ["<strong>Viaggi stagionali</strong>", "Valtellina (da Pasqua a ottobre), Dolomiti (da maggio a luglio), scialpinismo (febbraio, marzo e maggio nel 2027), e pi&ugrave; lontano", "Aperti a tutti"],
+        ["<strong>Viaggi stagionali</strong>", "Valtellina (da Pasqua a ottobre), Dolomiti (da maggio a luglio), scialpinismo (febbraio, marzo e maggio nel 2027), e pi&ugrave; lontano", "Su manifestazione di interesse"],
     ]) + """
 <p data-gap>Niente sistemi di prenotazione. Solo un invito a unirti a noi.</p>
 <p>Per ora Fab Rides opera sotto Fab Campaigns Ltd. Stiamo decidendo se restare cos&igrave; o dare a Fab Rides una struttura sua, e condivideremo qui la decisione.</p>
@@ -75,11 +75,11 @@ def build(h):
         ("Queen Elizabeth Country Park", "Base locale", "I nostri sentieri di casa. Flow trail, pump track, vere discese enduro. A 40 minuti da Winchester, la scelta fissa per il venerd&igrave; mattina e la domenica."),
         ("Surrey Hills", "Giornata fuori porta", "Singletrack tecnico, salite di gesso, il miglior mountain bike del sud-est inglese. Uscite fisse del sabato. Si parte insieme in macchina da Winchester."),
         ("Winchester", "Locale &middot; Infrasettimanale", "Giri di allenamento da St Catherine&rsquo;s Hill o dalla zona di Lainston House. Uscite brevi il venerd&igrave; o il marted&igrave;."),
-        ("Valtellina, Alpi", "Viaggi della comunit&agrave;", "La nostra base alpina. Oltre 50 percorsi, vero terreno di montagna. Viaggi della comunit&agrave; da Pasqua a ottobre. Aperti a tutti."),
+        ("Valtellina, Alpi", "Viaggi della comunit&agrave;", "La nostra base alpina. Oltre 50 percorsi, vero terreno di montagna. Viaggi della comunit&agrave; da Pasqua a ottobre, su manifestazione di interesse."),
     ]) + '<p class="note" data-gap>Abbiamo anche corso la Wines2Whales in Sudafrica e pedalato in Dolomiti. I Fab Riders guardano lontano.</p>') + section("""
 <div class="prose">
-<h2>In arrivo: il ciclocross</h2>
-<p>La prossima frontiera, e qualcosa che voglio esplorare con le mie figlie. Fango, ostacoli, smontate, risate. Abbastanza tecnico da essere interessante, abbastanza clemente da provarci. Restate sintonizzati.</p>
+<h2>In pausa: il ciclocross</h2>
+<p>Il ciclocross &egrave; qualcosa che voglio esplorare con le mie figlie: fango, ostacoli, smontate, risate. Per ora &egrave; in pausa, perch&eacute; non c&rsquo;&egrave; il tempo per farlo bene. Ci torneremo.</p>
 <h2 data-gap>Cosa portare</h2>
 <ul class="list">
 <li>Mountain bike in buone condizioni (front o full suspension)</li>
@@ -99,7 +99,7 @@ def build(h):
 <p>L&rsquo;arrampicata riduce tutto all&rsquo;essenziale. Tu, la roccia e il problema che hai davanti. Non puoi nascondere i tuoi punti deboli. Non ci sono scorciatoie. Solo un riscontro onesto su dove sei e su cosa devi lavorare.</p>
 <p>&Egrave; anche profondamente sociale. Fare sicura richiede fiducia. Scambiarsi i consigli crea legami. Festeggiare una via riuscita crea comunit&agrave;. Arrampichiamo insieme perch&eacute; ci rende migliori, come arrampicatori e come persone.</p>
 <h2 data-gap>Il percorso</h2>
-<p>Oggi arrampico 6c a vista e 7a+ lavorato, con il 7b a vista come obiettivo per il 2026 e l&rsquo;8a lavorato pi&ugrave; in l&agrave;. Sono Mountain Leader qualificato, sto lavorando per il brevetto di Rock Climbing Instructor e sto registrando giornate per diventare International Mountain Leader. I viaggi dell&rsquo;anno prossimo a Bergen e Karpathos, e giornate sulle Alpi come le ferrate e i bivacchi in Schiara di quest&rsquo;anno, fanno parte di quel registro. Lo condivido non come credenziale ma come contesto: anch&rsquo;io sono in cammino, e sei il benvenuto a unirti ovunque tu sia nel tuo.</p>
+<p>Quest&rsquo;anno ho fatto 7a a vista in palestra e ci sono andato vicino all&rsquo;aperto. Dopo una stagione di recupero, i miei obiettivi per il 2027 sono 7a+ a vista, 7b lavorato, ed E2-E3 in trad all&rsquo;aperto, possibilmente su vie di pi&ugrave; tiri. Sono Mountain Leader qualificato, sto lavorando per il brevetto di Rock Climbing Instructor e sto registrando giornate per diventare International Mountain Leader. I viaggi dell&rsquo;anno prossimo a Bergen e Karpathos, e giornate sulle Alpi come le ferrate e i bivacchi in Schiara di quest&rsquo;anno, fanno parte di quel registro. Lo condivido non come credenziale ma come contesto: anch&rsquo;io sono in cammino, e sei il benvenuto a unirti ovunque tu sia nel tuo.</p>
 <p>Che tu tocchi una presa di plastica per la prima volta o stia lavorando il tuo grado pi&ugrave; duro, qui c&rsquo;&egrave; spazio.</p>
 </div>""") + section("""
 <h2>Tipi di uscita</h2>
@@ -134,7 +134,7 @@ def build(h):
 </div>""") + section("""
 <h2>La nostra base in Valtellina</h2>
 <p class="prose">La nostra base alpina d&agrave; accesso a sci di livello mondiale senza la folla. Bormio, Livigno e la Valle dei Forni, tutti a portata di mano. E terreno da scialpinismo che non ha niente da invidiare al resto delle Alpi.</p>""" + places([
-        ("Bormio", "Pista + Scialpinismo", "Grande dislivello, ottima variet&agrave; di piste e vero fuoripista quando le condizioni lo permettono. La nostra base principale per i viaggi di gennaio."),
+        ("Bormio", "Pista + Scialpinismo", "Grande dislivello, ottima variet&agrave; di piste e vero fuoripista quando le condizioni lo permettono. La nostra base principale durante i viaggi invernali."),
         ("Livigno", "Pista", "Comprensorio in quota con neve affidabile. Adatto a sciatori intermedi e avanzati. Raggiungibile in giornata dalla Valtellina."),
         ("Valle dei Forni", "Scialpinismo", "Sopra Santa Caterina, la Valle dei Forni si apre su alcuni dei migliori itinerari di scialpinismo d&rsquo;Europa. &Egrave; questo che ci porta qui."),
         ("Scialpinismo fuoripista", "Guadagnarsi le curve", "Terreno da scialpinismo in tutta la Valtellina. Servono attrezzatura da scialpinismo e kit di autosoccorso in valanga. Gruppi pi&ugrave; piccoli, soddisfazioni pi&ugrave; grandi."),
@@ -196,7 +196,7 @@ def build(h):
         ["<strong>Venerd&igrave; mattina</strong>", "Giro locale in MTB", "QECP o Winchester", "Orari flessibili, habitu&eacute;"],
         ["<strong>Sabato</strong>", "Uscita principale o giornata in falesia", "Surrey Hills, Portland o in zona", "Aperta a tutti"],
         ["<strong>Domenica mattina</strong>", "Giro o corsa per famiglie", "QECP o Winchester", "Famiglie, chi ha iniziato da poco"],
-        ["<strong>Viaggi stagionali</strong>", "Alpi, Dolomiti, avventure internazionali", "Valtellina, Sudafrica e oltre", "Aperti a tutti"],
+        ["<strong>Viaggi stagionali</strong>", "Alpi, Dolomiti, avventure internazionali", "Valtellina, Sudafrica e oltre", "Su manifestazione di interesse"],
     ]) + '<p class="note" data-gap>Le uscite si confermano a met&agrave; settimana su <a href="https://signal.org">Signal</a>. Scrivici e ti aggiungiamo al gruppo.</p>') + section("""
 <div class="prose">
 <h2>Partecipare</h2>
