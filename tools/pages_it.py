@@ -20,6 +20,12 @@ def build(h):
 </div>
 </div>
 """ + winter_notice("join-it.html#contact") + section("""
+<h2>Tre modi per esserci</h2>
+<div class="grid">
+  <div class="card place"><span class="tag">Gratis</span><h3>Vieni con noi</h3><p>Giri del venerd&igrave;, serate in palestra, giornate in falesia. Vicino a casa e aperti a tutti.</p><a class="more" href="join-it.html">Unisciti a noi &rarr;</a></div>
+  <div class="card place"><span class="tag">2027</span><h3>Viaggia con noi</h3><p>Weekend lunghi sulle Alpi e nel Regno Unito, e una settimana a Karpathos. Su invito, con i costi in chiaro prima di impegnarti.</p><a class="more" href="2027-it.html">Il programma &rarr;</a></div>
+  <div class="card place"><span class="tag">Da solo</span><h3>Vai per conto tuo</h3><p>Le nostre Field Guide: i percorsi, le persone e le storie di ogni posto, messi per iscritto per usarli quando ti va.</p><a class="more" href="field-guides-it.html">Field Guide &rarr;</a></div>
+</div>""") + section("""
 <div class="prose">
 <h2>In cosa crediamo</h2>
 <p>Le intuizioni pi&ugrave; profonde arrivano in movimento. Non nelle sale riunioni. Non davanti a uno schermo. Arrivano dalla realt&agrave; fisica della fatica condivisa: macinare una salita insieme, fare sicura a qualcuno nel passo chiave, leggere la montagna prima che cambi il tempo.</p>
@@ -36,7 +42,7 @@ def build(h):
         ["<strong>Venerd&igrave; mattina</strong>", "Giro locale in MTB", "Habitu&eacute;, orari flessibili"],
         ["<strong>Sabato</strong>", "Uscita principale della comunit&agrave;: Surrey Hills, QECP, giornate fuori porta", "Aperta a tutti"],
         ["<strong>Domenica mattina</strong>", "Giri per famiglie, ritmo pi&ugrave; tranquillo, caff&egrave; dopo il giro", "Famiglie, chi ha iniziato da poco"],
-        ["<strong>Viaggi stagionali</strong>", "Valtellina (da Pasqua a ottobre), Dolomiti (da maggio a luglio), scialpinismo (gennaio e aprile), e pi&ugrave; lontano", "Aperti a tutti"],
+        ["<strong>Viaggi stagionali</strong>", "Valtellina (da Pasqua a ottobre), Dolomiti (da maggio a luglio), scialpinismo (febbraio, marzo e maggio nel 2027), e pi&ugrave; lontano", "Aperti a tutti"],
     ]) + """
 <p data-gap>Niente sistemi di prenotazione. Solo un invito a unirti a noi.</p>
 <p>Per ora Fab Rides opera sotto Fab Campaigns Ltd. Stiamo decidendo se restare cos&igrave; o dare a Fab Rides una struttura sua, e condivideremo qui la decisione.</p>
@@ -131,7 +137,7 @@ def build(h):
         ("Livigno", "Pista", "Comprensorio in quota con neve affidabile. Adatto a sciatori intermedi e avanzati. Raggiungibile in giornata dalla Valtellina."),
         ("Valle dei Forni", "Scialpinismo", "Sopra Santa Caterina, la Valle dei Forni si apre su alcuni dei migliori itinerari di scialpinismo d&rsquo;Europa. &Egrave; questo che ci porta qui."),
         ("Scialpinismo fuoripista", "Guadagnarsi le curve", "Terreno da scialpinismo in tutta la Valtellina. Servono attrezzatura da scialpinismo e kit di autosoccorso in valanga. Gruppi pi&ugrave; piccoli, soddisfazioni pi&ugrave; grandi."),
-    ]) + '<p data-gap>I viaggi della comunit&agrave; si fanno di solito a <strong>gennaio</strong> e ad <strong>aprile</strong>.</p>') + section("""
+    ]) + '<p data-gap>Nel 2027 i nostri viaggi di scialpinismo sono a <strong>febbraio</strong>, <strong>marzo</strong> e <strong>maggio</strong>. <a href="2027-it.html">Guarda il programma &rarr;</a></p>') + section("""
 <div class="prose">
 <h2>Cosa ti serve</h2>
 <ul class="list">
@@ -157,7 +163,7 @@ def build(h):
     ])) + section("""<h2>Le Alpi, la base in Valtellina</h2>
 <p class="prose">Le Alpi non sono una meta che visitiamo ogni tanto. Fanno parte di come Fab Rides pensa e si muove. Abbiamo una base in Valtellina, vicino al Lago di Como, e una in Dolomiti, che fanno da perno ai nostri viaggi stagionali.</p>""" + places([
         ("Valtellina e Val di Mello", "MTB + Arrampicata", "Oltre 50 percorsi in MTB nella valle e sulle cime intorno. Tre tipi di roccia: il granito della Val di Mello, il Verrucano rosso porpora della Valgerola e il calcare del Lago di Como. Viaggi da Pasqua a ottobre."),
-        ("Valgerola / Val Tartano / Spluga / Maloja", "Sci", "Sci di livello mondiale senza comprensori affollati. Viaggi della comunit&agrave; a gennaio e aprile. Terreno da scialpinismo che non ha niente da invidiare al resto delle Alpi."),
+        ("Valgerola / Val Tartano / Spluga / Maloja", "Sci", "Sci di livello mondiale senza comprensori affollati. Viaggi della comunit&agrave; a febbraio e marzo 2027. Terreno da scialpinismo che non ha niente da invidiare al resto delle Alpi."),
         ("Dolomiti", "Arrampicata + MTB + Sci", "Pale di San Martino. Tre Cime di Lavaredo. Terreno iconico per arrampicate di pi&ugrave; giorni e enduro. Dove le avventure crescono di scala."),
         ("Lago di Como", "Arrampicata + Escursionismo", "Arrampicata su calcare e vie lunghe intorno a Lecco, il Sentiero del Viandante lungo la sponda, e camminate che finiscono in buoni ristoranti sopra Dervio, Bellano e Varenna."),
     ])) + section("""<h2>Nuovi orizzonti</h2>

@@ -232,7 +232,7 @@ PLACES = {
         "facts": [
             ("Where", "Valgerola, Val Tartano, Valle Spluga (Italy) and the Maloja Pass (Switzerland)"),
             ("What we do", "Ski touring, plus resort days at Pescegallo, Madesimo and Chiesa in Valmalenco"),
-            ("When", "Trips in January and April"),
+            ("When", "Trips in February and March 2027"),
             ("Who it suits", "Confident intermediate ski tourers with full kit. Not for beginners."),
         ],
         "sections": [

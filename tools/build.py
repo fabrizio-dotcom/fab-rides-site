@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pages_it
+import field_guides
 import how_it_works
 import trips_2027
 from places import LINKS, PLACES
@@ -25,7 +26,7 @@ EMAIL = "fab@fab-rides.co.uk"
 NAV = ["index.html", "ride.html", "climb.html", "ski.html", "where-we-gather.html", "2027.html", "join.html"]
 # Pages that sit under a menu item (the item stays highlighted on them).
 # Every trip-*.html page sits under the 2027 menu item.
-NAV_PARENT = {"how-it-works.html": "join.html"}
+NAV_PARENT = {"how-it-works.html": "join.html", "field-guides.html": "where-we-gather.html"}
 
 # English is the main version. Every page has an Italian twin with the same name plus "-it"
 # (ride.html -> ride-it.html); the EN/IT button in the menu switches between the two.
@@ -203,6 +204,12 @@ home = f"""
 </div>
 </div>
 """ + winter_notice("join.html#contact") + section("""
+<h2>Three Ways In</h2>
+<div class="grid">
+  <div class="card place"><span class="tag">Free</span><h3>Come along</h3><p>Friday rides, evenings at the wall, days at the crag. Close to home and open to all.</p><a class="more" href="join.html">Join us &rarr;</a></div>
+  <div class="card place"><span class="tag">2027</span><h3>Travel with us</h3><p>Long weekends in the Alps and the UK, and a week on Karpathos. By invitation, costs shown before you commit.</p><a class="more" href="2027.html">The programme &rarr;</a></div>
+  <div class="card place"><span class="tag">On your own</span><h3>Go your own way</h3><p>Our Field Guides: the routes, the people and the stories of each place, written down for you to use when it suits you.</p><a class="more" href="field-guides.html">Field Guides &rarr;</a></div>
+</div>""") + section("""
 <div class="prose">
 <h2>What We Believe</h2>
 <p>The most profound insights arrive in motion. Not in meeting rooms. Not on screens. Through the physical reality of shared effort: grinding up a climb together, belaying someone through their crux move, reading the mountain before the weather turns.</p>
@@ -219,7 +226,7 @@ home = f"""
     ["<strong>Friday mornings</strong>", "Local MTB loop", "Regulars, flexible schedules"],
     ["<strong>Saturdays</strong>", "Main community ride: Surrey Hills, QECP, destination days", "Open to all"],
     ["<strong>Sunday mornings</strong>", "Family-friendly rides, gentler pace, post-ride coffee", "Families, newer riders"],
-    ["<strong>Seasonal trips</strong>", "Valtellina (Easter to October), Dolomites (May to July), ski touring (January and April), further afield", "Open to all"],
+    ["<strong>Seasonal trips</strong>", "Valtellina (Easter to October), Dolomites (May to July), ski touring (February, March and May in 2027), further afield", "Open to all"],
 ]) + """
 <p data-gap>No booking systems. Just an invitation to join.</p>
 <p>For now, Fab Rides runs under Fab Campaigns Ltd. We&rsquo;re deciding whether to keep it that way or give Fab Rides a structure of its own, and we&rsquo;ll share the decision here.</p>
@@ -314,7 +321,7 @@ ski = head("Ski", "Winter adventures in the Alps. From resort days to backcountr
     ("Livigno", "Resort", "High altitude resort with reliable snow. Good for intermediate and advanced skiers. Accessible from Valtellina for a day trip."),
     ("Valle dei Forni", "Ski touring", "Above Santa Caterina, the Valle dei Forni opens onto some of the best ski touring routes in Europe. That&rsquo;s what brings us here."),
     ("Backcountry Touring", "Earn your turns", "Alpine touring terrain across the Valtellina valley. Requires touring setup and avalanche safety gear. Smaller groups, bigger rewards."),
-]) + '<p data-gap>Community trips typically run in <strong>January</strong> and <strong>April</strong>.</p>') + section("""
+]) + '<p data-gap>In 2027, our ski touring trips run in <strong>February</strong>, <strong>March</strong> and <strong>May</strong>. <a href="2027.html">See the programme &rarr;</a></p>') + section("""
 <div class="prose">
 <h2>What You Need</h2>
 <ul class="list">
@@ -331,6 +338,7 @@ gather = head("Where We Gather", "Fab Rides doesn&rsquo;t have a headquarters. I
 <p>Winchester is where most of us start. The city sits at the edge of good terrain: 40 minutes from Queen Elizabeth Country Park, an hour and a half from the Surrey Hills and from Portland. For rides, we meet at the QECP car park, or at the Battery in Oliver&rsquo;s Battery or Fab&rsquo;s Cave for local loops in West Wood. For climbing, it&rsquo;s Parthian in Southampton on Monday, Wednesday and Friday evenings.</p>
 <p><a href="place-winchester.html">More about riding from Winchester &rarr;</a></p>
 <p>After most sessions: either the pub nearest the trailhead, or coffee somewhere on the way back. The debrief is non-negotiable.</p>
+<p>Want to go on your own? Each place below is getting its own <a href="field-guides.html">Field Guide</a>.</p>
 </div>""") + section("<h2>South East England</h2>" + places([
     ("Queen Elizabeth Country Park", "MTB &middot; Hampshire", "Our local anchor. Flow trails, pump track, and enduro descents. The Friday morning default and regular Sunday venue. Car park meetup, confirmed per ride via Signal."),
     ("Surrey Hills", "MTB &middot; Surrey", "Saturday destination rides. Box Hill, Leith Hill, Holmbury: serious singletrack in beautiful woodland. Carpools arranged from Winchester. One of our most-visited spots."),
@@ -340,7 +348,7 @@ gather = head("Where We Gather", "Fab Rides doesn&rsquo;t have a headquarters. I
 ])) + section("""<h2>The Alps, Valtellina Base</h2>
 <p class="prose">The Alps aren&rsquo;t a destination we visit occasionally. They&rsquo;re part of how Fab Rides thinks and moves. We have a base in Valtellina, near Lake Como, and in the Dolomites, which anchors our seasonal community trips.</p>""" + places([
     ("Valtellina and Val di Mello", "MTB + Climbing", "Over 50 MTB routes in the valley and the peaks around it. Three kinds of rock: granite in Val di Mello, the purple-red Verrucano of Valgerola, and limestone at Lake Como. Trips from Easter to October."),
-    ("Valgerola / Val Tartano / Spluga / Maloja", "Skiing", "World-class skiing without the overcrowded resorts. January and April community trips. Ski touring terrain that rivals anywhere in the Alps."),
+    ("Valgerola / Val Tartano / Spluga / Maloja", "Skiing", "World-class skiing without the overcrowded resorts. Community trips in February and March 2027. Ski touring terrain that rivals anywhere in the Alps."),
     ("Dolomites", "Climbing + MTB + Skiing", "Pale di San Martino. Tre Cime di Lavaredo. Iconic terrain for multi-day climbing and enduro riding. Where the adventures scale up."),
     ("Lake Como", "Climbing + Hiking", "Limestone climbing and multi-pitch around Lecco, the Sentiero del Viandante along the shore, and walks that end at good restaurants above Dervio, Bellano and Varenna."),
 ])) + section("""<h2>New Horizons</h2>
@@ -647,14 +655,18 @@ PAGES = {
 PLACE_UI = {
     "en": {"gather": "where-we-gather.html", "gather_label": "Where We Gather", "join": "join.html",
            "come": "Come along", "come_text": "Sessions and trips are announced in the Signal group. Get in touch and we&rsquo;ll add you.",
-           "join_btn": "Join Us", "all": "All places"},
+           "join_btn": "Join Us", "all": "All places",
+           "fg_tag": "Field Guide", "fg_title": "Go on your own", "fg_text": "The Field Guide for {name} puts our routes by season, where to sleep and eat, the people we trust and the story of the place in one PDF. It&rsquo;s in preparation.",
+           "fg_btn": "Tell me when it&rsquo;s ready", "fg_all": "All Field Guides", "fg_page": "field-guides.html"},
     "it": {"gather": "where-we-gather-it.html", "gather_label": "Dove ci ritroviamo", "join": "join-it.html",
            "come": "Vieni con noi", "come_text": "Uscite e viaggi vengono annunciati nel gruppo Signal. Scrivici e ti aggiungiamo.",
-           "join_btn": "Unisciti a noi", "all": "Tutti i posti"},
+           "join_btn": "Unisciti a noi", "all": "Tutti i posti",
+           "fg_tag": "Field Guide", "fg_title": "Vai per conto tuo", "fg_text": "La Field Guide di {name} mette in un PDF i nostri percorsi per stagione, dove dormire e mangiare, le persone di cui ci fidiamo e la storia del posto. &Egrave; in preparazione.",
+           "fg_btn": "Avvisami quando &egrave; pronta", "fg_all": "Tutte le Field Guide", "fg_page": "field-guides-it.html"},
 }
 
 
-def place_page(p, lang="en"):
+def place_page(p, lang="en", key=None):
     u = PLACE_UI[lang]
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["facts"])
     body = (f'<div class="page-head"><div class="wrap"><p class="eyebrow"><a href="{u["gather"]}">{u["gather_label"]}</a></p>'
@@ -666,6 +678,12 @@ def place_page(p, lang="en"):
     body += section(f'<dl class="facts">{facts}</dl>')
     prose = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in paras) for h, paras in p["sections"])
     body += section(f'<div class="prose">{prose}</div>')
+    if key in field_guides.GUIDE_PLACES:
+        subj = "Field%20Guide%3A%20" + p["name"].replace(" ", "%20").replace("&rsquo;", "%27")
+        body += section(f'<div class="notice"><p class="eyebrow">{u["fg_tag"]}</p><h2>{u["fg_title"]}</h2>'
+                        f'<p>{u["fg_text"].format(name=p["name"])}</p>'
+                        f'<div class="btn-row"><a class="btn" href="mailto:{EMAIL}?subject={subj}">{u["fg_btn"]} &rarr;</a>'
+                        f'<a class="btn ghost" href="{u["fg_page"]}">{u["fg_all"]}</a></div></div>')
     body += section(f'<div class="callout"><h3>{u["come"]}</h3><p>{u["come_text"]}</p>'
                     f'<div class="btn-row"><a class="btn" href="{u["join"]}">{u["join_btn"]} &rarr;</a>'
                     f'<a class="btn ghost" href="{u["gather"]}">{u["all"]}</a></div></div>')
@@ -673,7 +691,7 @@ def place_page(p, lang="en"):
 
 
 for key, p in PLACES.items():
-    PAGES[f"place-{key}.html"] = (f'{p["name"]} | Fab Rides', p["tagline"].replace("&rsquo;", "’"), place_page(p))
+    PAGES[f"place-{key}.html"] = (f'{p["name"]} | Fab Rides', p["tagline"].replace("&rsquo;", "’"), place_page(p, "en", key))
 
 # ---------------- Italian twins ----------------
 helpers_it = SimpleNamespace(
@@ -686,16 +704,19 @@ trips_en, trips_it = trips_2027.build(SimpleNamespace(trip_head=trip_head, secti
 PAGES.update(trips_en)
 how_en, how_it = how_it_works.build(SimpleNamespace(head=head, section=section, table=table, EMAIL=EMAIL))
 PAGES.update(how_en)
+fg_en, fg_it = field_guides.build(SimpleNamespace(head=head, section=section, EMAIL=EMAIL, PLACES=PLACES, PLACES_IT=PLACES_IT))
+PAGES.update(fg_en)
 PAGES_IT = pages_it.build(helpers_it)
 PAGES_IT.update(trips_it)
 PAGES_IT.update(how_it)
+PAGES_IT.update(fg_it)
 PAGES_IT.update({
     "2027-it.html": ("2027 | Fab Rides", "Fab Rides nel 2027: i viaggi che stiamo preparando, ognuno con la sua pagina.", plans27_it),
     "trip-karpathos-2027-it.html": ("Karpathos del nord 2027 | Fab Rides", "Due viaggi nel nord selvaggio di Karpathos nel 2027, a fine maggio e tra luglio e agosto. Su manifestazione di interesse e solo su invito.", karpathos27_it),
     "trip-bergen-2027-it.html": ("Bergen 2027 | Fab Rides", "Un viaggio esplorativo in solitaria intorno a Bergen durante la One Ocean Week, aprile 2027. Arrampicatori, trail runner e ciclisti: consigli benvenuti.", bergen27_it),
 })
 for key, p in PLACES_IT.items():
-    PAGES_IT[f"place-{key}-it.html"] = (f'{p["name"]} | Fab Rides', p["tagline"], place_page(p, "it"))
+    PAGES_IT[f"place-{key}-it.html"] = (f'{p["name"]} | Fab Rides', p["tagline"], place_page(p, "it", key))
 
 # Every English page except 404 must have an Italian twin, and the other way round.
 missing = sorted({it_slug(s) for s in PAGES if s != "404.html"} ^ set(PAGES_IT))
